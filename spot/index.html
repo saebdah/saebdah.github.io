@@ -93,7 +93,7 @@ nav.top .brand img{width:34px;height:34px;border-radius:50%}
 </style>
 <section id="meeting"><div class="wrap">
  <h2>First meeting: when can you come?</h2>
- <p class="mut" style="max-width:760px">Tap every hour you are free on 28, 29 and 30 December (Amman time). Each box is a one-hour start time. You can come back and change your answer at any time: send it again with the same student number.</p>
+ <p class="mut" style="max-width:760px">Tap every time you are free on 28, 29 and 30 December, between 9 am and 5 pm (Amman time). Each box is half an hour: “9:30 am” means 9:30 to 10:00. You can come back and change your answer at any time: send it again with the same student number.</p>
  <p><span class="pill" id="pcount">Loading…</span></p>
  <div class="poll">
   <form class="pform" id="pform">
@@ -105,7 +105,7 @@ nav.top .brand img{width:34px;height:34px;border-radius:50%}
    <div class="pmsg" id="pmsg" role="status"></div>
    <p class="small mut" style="margin:0">Your name and times are seen only by Dr. Ebdah.</p>
   </form>
-  <div class="grid" id="pgrid" aria-label="Choose the hours you are available"></div>
+  <div class="grid" id="pgrid" aria-label="Choose the half-hours you are available"></div>
  </div>
 </div></section>
 
@@ -187,7 +187,7 @@ nav.top .brand img{width:34px;height:34px;border-radius:50%}
  <div id="obody" class="hide">
   <div class="obar"><span class="pill" id="osum"></span><button class="l" id="orefresh" type="button">Refresh</button><button class="l" id="ocsv" type="button">Download for Excel</button><button class="l" id="otoggle" type="button"></button><button class="l" id="oout" type="button">Sign out</button></div>
   <h3>Best times</h3><div class="best" id="obest"></div>
-  <h3>Availability heat map</h3><p class="small mut" style="margin:0 0 8px">Darker means more students are free. Tap an hour to see who.</p>
+  <h3>Availability heat map</h3><p class="small mut" style="margin:0 0 8px">Darker means more students are free. Tap a time to see who.</p>
   <div class="ogrid" id="ogrid"></div><p class="small" id="owho" style="min-height:24px"></p>
   <h3 style="margin-top:20px">Responses</h3><div class="scroll"><table class="otab" id="oresp"></table></div>
   <h3 style="margin-top:24px">Waitlist</h3><div class="scroll"><table class="otab" id="ojoin"></table></div>
@@ -207,18 +207,18 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function call(path,body,tok){const h={'Content-Type':'application/json',apikey:KEY};if(tok)h.Authorization='Bearer '+tok;let r;try{r=await fetch(URL_+path,{method:'POST',headers:h,body:JSON.stringify(body||{})})}catch(e){const x=new Error('network');x.status=0;throw x}const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const x=new Error((j&&(j.message||j.msg||j.error_description))||('HTTP '+r.status));x.status=r.status;throw x}return j}
 const rpc=(f,a,t)=>call('/rest/v1/rpc/'+f,a,t);
-const DAYS=['2026-12-28','2026-12-29','2026-12-30'],HOURS=[10,11,12,13,14,15,16,17,18,19];
-const key=(d,h)=>d+'T'+String(h).padStart(2,'0')+':00';
+const DAYS=['2026-12-28','2026-12-29','2026-12-30'],HOURS=Array.from({length:16},(_,i)=>540+30*i); /* 9:00 am … 4:30 pm start times, minutes after midnight */
+const key=(d,m)=>d+'T'+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const dayName=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long'});
 const dayShort=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-const hLabel=h=>(h%12||12)+(h<12?' am':' pm');
-const pretty=k=>{const[d,t]=k.split('T');return dayName(d).slice(0,3)+' '+dayShort(d)+', '+hLabel(+t.slice(0,2))};
+const hLabel=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' am':' pm')};
+const pretty=k=>{const[d,t]=k.split('T');return dayName(d).slice(0,3)+' '+dayShort(d)+', '+hLabel(+t.slice(0,2)*60+ +t.slice(3,5))};
 const sel=new Set();
 /* ---- student poll ---- */
 function drawGrid(){
  let h='<div></div>'+DAYS.map(d=>`<div class="dh">${dayName(d)}<small>${dayShort(d)}</small><button type="button" data-day="${d}">All day</button></div>`).join('');
  for(const hr of HOURS){h+=`<div class="tl">${hLabel(hr)}</div>`+DAYS.map(d=>{const k=key(d,hr);return `<button type="button" class="sl${sel.has(k)?' on':''}" data-k="${k}" aria-pressed="${sel.has(k)}">${sel.has(k)?'✓ Free':'–'}</button>`}).join('')}
- $('pgrid').innerHTML=h;$('psel').textContent=sel.size?`${sel.size} hour${sel.size>1?'s':''} selected.`:'No times selected yet.';
+ $('pgrid').innerHTML=h;$('psel').textContent=sel.size?`${sel.size} half-hour${sel.size>1?'s':''} selected (${sel.size/2} hour${sel.size===2?'':'s'}).`:'No times selected yet.';
 }
 $('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-k]');const d=e.target.closest('[data-day]');
  if(b){sel.has(b.dataset.k)?sel.delete(b.dataset.k):sel.add(b.dataset.k)}
@@ -231,7 +231,7 @@ async function loadCount(){try{const p=await rpc('spot_get_poll',{p_id:POLL});$(
 $('pform').addEventListener('submit',async e=>{e.preventDefault();
  const no=$('pno').value.trim(),name=$('pname').value.trim();
  if(!/^\d{6}$/.test(no)){msg('pmsg',ERR.bad_number);return}
- if(!sel.size){msg('pmsg','Tap at least one hour you are free (or write in the note why none work).');if(!$('pnote').value.trim())return}
+ if(!sel.size){msg('pmsg','Tap at least one time you are free (or write in the note why none work).');if(!$('pnote').value.trim())return}
  $('psend').disabled=true;
  try{const r=await rpc('spot_submit_availability',{p_id:POLL,p_no:no,p_name:name,p_slots:[...sel],p_note:$('pnote').value.trim()||null});
   if(r.error){msg('pmsg',ERR[r.error]||r.error);return}
@@ -268,7 +268,7 @@ async function loadResults(){
  let h='<div></div>'+DAYS.map(d=>`<div class="dh" style="text-align:center;font-weight:600;font-size:14px">${dayName(d).slice(0,3)} ${dayShort(d)}</div>`).join('');
  for(const hr of HOURS){h+=`<div class="tl" style="font-size:13px;color:var(--mut);display:flex;align-items:center;justify-content:flex-end;padding-right:4px">${hLabel(hr)}</div>`+DAYS.map(d=>{const k=key(d,hr),c=(cnt[k]||[]).length,a=c/mx;return `<button type="button" class="c" data-k="${k}" style="background:rgba(21,49,86,${.08+a*.92});color:${a>.45?'#fff':'var(--ink)'}">${c}</button>`}).join('')}
  $('ogrid').innerHTML=h;$('owho').textContent='';
- $('oresp').innerHTML='<thead><tr><th>Name</th><th>Student no.</th><th>Hours free</th><th>Note</th><th>Last updated</th></tr></thead><tbody>'+resp.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.no)}</td><td>${r.slots.length}</td><td>${esc(r.note||'')}</td><td>${esc(new Date(r.updated_at).toLocaleString('en-GB'))}</td></tr>`).join('')+'</tbody>';
+ $('oresp').innerHTML='<thead><tr><th>Name</th><th>Student no.</th><th>Hours free</th><th>Note</th><th>Last updated</th></tr></thead><tbody>'+resp.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.no)}</td><td>${r.slots.length/2}</td><td>${esc(r.note||'')}</td><td>${esc(new Date(r.updated_at).toLocaleString('en-GB'))}</td></tr>`).join('')+'</tbody>';
  $('ojoin').innerHTML=R.join.length?'<thead><tr><th>Name</th><th>Student no.</th><th>Email</th><th>Program</th><th>Interests</th><th>Sent</th></tr></thead><tbody>'+R.join.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.no)}</td><td>${esc(r.email||'')}</td><td>${esc(r.program||'')}</td><td>${esc(r.interests||'')}</td><td>${esc(new Date(r.created_at).toLocaleDateString('en-GB'))}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="mut">Nobody yet.</td></tr></tbody>';
  $('ogrid').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;document.querySelectorAll('.ogrid .c').forEach(x=>x.classList.toggle('sel',x===b));const who=cnt[b.dataset.k]||[];$('owho').textContent=pretty(b.dataset.k)+': '+(who.length?who.join(', '):'nobody')};
 }
