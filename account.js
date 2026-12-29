@@ -19,8 +19,10 @@
   ['/spot/#organizer','SPOT organizer','Meeting replies and waitlist']];
  /* Pages open to signed-in students. */
  const STUDENT=[['/voice-lab/#home','Voice Listening Lab','Practice, assignments and your progress']];
+ /* Student log in from this dialog. false: instructor only, and students use the lab's own page. */
+ const STUDENTS=false;
  const read=(s,k)=>{try{return JSON.parse(s.getItem(k))}catch(e){return null}};
- const admin=()=>read(sessionStorage,AK),student=()=>read(localStorage,SK);
+ const admin=()=>read(sessionStorage,AK),student=()=>STUDENTS?read(localStorage,SK):null;
 
  const css=document.createElement('style');
  css.textContent=`
@@ -39,7 +41,7 @@
 #acct .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:18px 0;padding:4px;border-radius:12px;background:var(--soft,#f2f5f9)}
 #acct .seg button{min-height:44px;border:0;border-radius:9px;background:none;color:var(--mut,#566170);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
 #acct .seg button[aria-pressed=true]{background:var(--bg,#fff);color:var(--ink,#14202e);box-shadow:0 1px 4px rgba(5,18,40,.18)}
-#acct form,#acct .in{display:grid;gap:14px}
+#acct form,#acct .in{display:grid;gap:14px}#acct .seg[hidden]~form{margin-top:18px}
 #acct label{display:grid;gap:5px;font-weight:600;font-size:14.5px}
 #acct input{width:100%;min-height:48px;padding:0 13px;border:1.5px solid light-dark(#8693a3,#66758a);border-radius:10px;background:var(--bg,#fff);color:inherit;font:16px Inter,system-ui,sans-serif}
 #acct .go{min-height:48px;border:0;border-radius:99px;background:#0b2a55;color:#fff;font:600 15.5px Inter,system-ui,sans-serif;cursor:pointer}
@@ -63,15 +65,16 @@
 <div id="acct-sin" class="in"><p id="acct-swho"></p>${list(STUDENT)}<p>To sign out or use another student number, open the lab and choose Sign out there.</p></div>
 <form id="acct-s1"><label>Student number<input name="no" inputmode="numeric" autocomplete="username" maxlength="6" placeholder="6 digits" required></label><label>Section code<input name="code" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><p class="err" role="alert"></p><button class="go">Continue</button></form>
 <form id="acct-s2"><p id="acct-pmsg"></p><label><span id="acct-plab"></span><input name="pin" type="password" inputmode="numeric" maxlength="4" required></label><label id="acct-p2">Type the same PIN again<input name="pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4"></label><p class="err" role="alert"></p><button class="go">Log in</button><button type="button" class="lnk" id="acct-back">Use a different student number</button></form>
-<form id="acct-i"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="pass" type="password" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="go">Log in</button></form></div>`;
+<form id="acct-i"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="pass" type="password" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="go">Log in</button>${STUDENTS?'':'<p>Student? <a href="/voice-lab/" style="color:inherit;font-weight:600">Log in from the Voice Listening Lab</a></p>'}</form></div>`;
  const $=i=>d.querySelector('#acct-'+i),f1=$('s1'),f2=$('s2'),fi=$('i');
- let role=read(localStorage,'acct:role')==='i'?'i':'s',LG=null; /* opens on Instructor where an instructor logged in before */
+ let role=!STUDENTS||read(localStorage,'acct:role')==='i'?'i':'s',LG=null; /* opens on Instructor where an instructor logged in before */
  function draw(){
   const a=admin(),s=student();
   btn.textContent=a?'Dashboard':s?'My lab':'Log in';
-  $('t').textContent=a?'Your pages':'Log in';
+  $('t').textContent=a?'Your pages':STUDENTS?'Log in':'Instructor log in';
   $('hub').hidden=!a;$('login').hidden=!!a;
   $('who').textContent=a&&a.email?'Signed in as '+a.email:'Signed in as instructor';
+  d.querySelector('.seg').hidden=!STUDENTS;
   d.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===role));
   $('sin').hidden=!(role==='s'&&s);$('swho').textContent=s?`Signed in as ${s.student_no} · ${s.section}`:'';
   f1.hidden=!(role==='s'&&!s&&!LG);f2.hidden=!(role==='s'&&!s&&LG);fi.hidden=role!=='i';
