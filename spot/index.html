@@ -93,7 +93,7 @@ nav.top .brand img{width:34px;height:34px;border-radius:50%}
 </style>
 <section id="meeting"><div class="wrap">
  <h2>First meeting: when can you come?</h2>
- <p class="mut" style="max-width:760px">Tap every time you are free on 4, 5 and 6 January 2027 (Monday to Wednesday), between 9 am and 5 pm (Amman time). Each box is half an hour: “9:30 am” means 9:30 to 10:00. You can come back and change your answer at any time: send it again with the same student number.</p>
+ <p class="mut" style="max-width:760px">Tap every time you are free on 4, 5 and 6 January 2027 (Monday to Wednesday), between 9 am and 3 pm (Amman time). Each box is half an hour: “9:30 am” means 9:30 to 10:00. You can come back and change your answer at any time: send it again with the same student number.</p>
  <p style="max-width:760px"><b>If you want to attend, send your times by the end of Thursday, 31 December 2026.</b> The form closes at midnight (Amman time).</p>
  <p><span class="pill" id="pcount">Loading…</span></p>
  <div class="poll">
@@ -208,7 +208,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function call(path,body,tok){const h={'Content-Type':'application/json',apikey:KEY};if(tok)h.Authorization='Bearer '+tok;let r;try{r=await fetch(URL_+path,{method:'POST',headers:h,body:JSON.stringify(body||{})})}catch(e){const x=new Error('network');x.status=0;throw x}const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const x=new Error((j&&(j.message||j.msg||j.error_description))||('HTTP '+r.status));x.status=r.status;throw x}return j}
 const rpc=(f,a,t)=>call('/rest/v1/rpc/'+f,a,t);
-const DAYS=['2027-01-04','2027-01-05','2027-01-06'],HOURS=Array.from({length:16},(_,i)=>540+30*i); /* 9:00 am … 4:30 pm start times, minutes after midnight */
+const DAYS=['2027-01-04','2027-01-05','2027-01-06'],HOURS=Array.from({length:12},(_,i)=>540+30*i); /* 9:00 am … 2:30 pm start times, minutes after midnight */
 const key=(d,m)=>d+'T'+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const dayName=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long'});
 const dayShort=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
