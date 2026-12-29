@@ -248,17 +248,17 @@ $('jform').addEventListener('submit',async e=>{e.preventDefault();const no=$('jn
   if(r.error){msg('jmsg',ERR[r.error]||r.error);return}msg('jmsg','Thank you! Dr. Ebdah will be in touch when a place opens.',true);$('jform').reset()}
  catch(err){msg('jmsg',err.status===0?'No internet connection. Try again.':'Error: '+err.message)}finally{$('jsend').disabled=false}});
 /* ---- organizer ---- */
-let tok=null,R=null;try{tok=JSON.parse(sessionStorage.getItem('spot:admin')||'null')}catch(_){}
-function showOrg(){const on=location.hash==='#organizer';$('organizer').classList.toggle('hide',!on&&!tok);if(on){if(tok)loadResults();else{$('olock').classList.remove('hide');$('obody').classList.add('hide')}}}
+let tok=null,R=null;try{tok=JSON.parse(sessionStorage.getItem('vlab:admin')||'null')}catch(_){}
+function showOrg(){const on=location.hash==='#organizer';try{tok=JSON.parse(sessionStorage.getItem('vlab:admin')||'null')}catch(_){}$('organizer').classList.toggle('hide',!on&&!R);if(on){if(tok)loadResults();else{$('olock').classList.remove('hide');$('obody').classList.add('hide')}}}
 addEventListener('hashchange',showOrg);
-async function arpc(f,a){try{return await rpc(f,a,tok&&tok.at)}catch(e){if(e.status===401&&tok&&tok.rt){try{const r=await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:tok.rt});tok={at:r.access_token,rt:r.refresh_token};sessionStorage.setItem('spot:admin',JSON.stringify(tok));return await rpc(f,a,tok.at)}catch(_){}}throw e}}
+async function arpc(f,a){try{return await rpc(f,a,tok&&tok.at)}catch(e){if(e.status===401&&tok&&tok.rt){try{const r=await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:tok.rt});tok={...tok,at:r.access_token,rt:r.refresh_token};sessionStorage.setItem('vlab:admin',JSON.stringify(tok));return await rpc(f,a,tok.at)}catch(_){}}throw e}}
 $('oform').addEventListener('submit',async e=>{e.preventDefault();$('oerr').textContent='';
- try{const r=await call('/auth/v1/token?grant_type=password',{email:$('oemail').value.trim(),password:$('opass').value});tok={at:r.access_token,rt:r.refresh_token};sessionStorage.setItem('spot:admin',JSON.stringify(tok));$('opass').value='';loadResults()}
+ try{const r=await call('/auth/v1/token?grant_type=password',{email:$('oemail').value.trim(),password:$('opass').value});tok={at:r.access_token,rt:r.refresh_token,email:$('oemail').value.trim()};sessionStorage.setItem('vlab:admin',JSON.stringify(tok));$('opass').value='';loadResults()}
  catch(err){$('oerr').textContent=/invalid/i.test(err.message)?'Wrong e-mail or password.':err.message}});
-$('oout').addEventListener('click',()=>{tok=null;sessionStorage.removeItem('spot:admin');$('obody').classList.add('hide');$('olock').classList.remove('hide')});
+$('oout').addEventListener('click',()=>{tok=null;sessionStorage.removeItem('vlab:admin');$('obody').classList.add('hide');$('olock').classList.remove('hide')});
 $('orefresh').addEventListener('click',loadResults);
 async function loadResults(){
- try{R=await arpc('spot_admin_results',{p_id:POLL})}catch(e){$('olock').classList.remove('hide');$('obody').classList.add('hide');$('oerr').textContent=/not_instructor/.test(e.message)?'This account is not an instructor account.':'Please sign in again.';tok=null;sessionStorage.removeItem('spot:admin');return}
+ try{R=await arpc('spot_admin_results',{p_id:POLL})}catch(e){$('olock').classList.remove('hide');$('obody').classList.add('hide');$('oerr').textContent=/not_instructor/.test(e.message)?'This account is not an instructor account.':'Please sign in again.';tok=null;sessionStorage.removeItem('vlab:admin');return}
  $('olock').classList.add('hide');$('obody').classList.remove('hide');$('organizer').classList.remove('hide');
  const resp=R.responses,n=resp.length,cnt={};for(const r of resp)for(const k of r.slots)(cnt[k]=cnt[k]||[]).push(r.name);
  $('osum').textContent=`${n} response${n===1?'':'s'} · ${R.join.length} on the waitlist`;
@@ -280,5 +280,6 @@ $('ocsv').addEventListener('click',()=>{if(!R)return;const keys=DAYS.flatMap(d=>
 showOrg();
 }
 </script>
+<script src="/account.js?v=1" defer></script>
 </body>
 </html>
