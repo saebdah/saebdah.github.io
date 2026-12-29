@@ -93,7 +93,8 @@ nav.top .brand img{width:34px;height:34px;border-radius:50%}
 </style>
 <section id="meeting"><div class="wrap">
  <h2>First meeting: when can you come?</h2>
- <p class="mut" style="max-width:760px">Tap every time you are free on 28, 29 and 30 December, between 9 am and 5 pm (Amman time). Each box is half an hour: “9:30 am” means 9:30 to 10:00. You can come back and change your answer at any time: send it again with the same student number.</p>
+ <p class="mut" style="max-width:760px">Tap every time you are free on 4, 5 and 6 January 2027 (Monday to Wednesday), between 9 am and 5 pm (Amman time). Each box is half an hour: “9:30 am” means 9:30 to 10:00. You can come back and change your answer at any time: send it again with the same student number.</p>
+ <p style="max-width:760px"><b>If you want to attend, send your times by the end of Thursday, 31 December 2026.</b> The form closes at midnight (Amman time).</p>
  <p><span class="pill" id="pcount">Loading…</span></p>
  <div class="poll">
   <form class="pform" id="pform">
@@ -202,12 +203,12 @@ footer a{color:#fff}
 
 <script>
 {
-const URL_='https://fzztepyygttvdcntsfso.supabase.co',KEY='sb_publishable_nz_COdhsMgNdM6FLvRay5A_gJvmfane',POLL='first-meeting-2026-12';
+const URL_='https://fzztepyygttvdcntsfso.supabase.co',KEY='sb_publishable_nz_COdhsMgNdM6FLvRay5A_gJvmfane',POLL='first-meeting-2027-01';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function call(path,body,tok){const h={'Content-Type':'application/json',apikey:KEY};if(tok)h.Authorization='Bearer '+tok;let r;try{r=await fetch(URL_+path,{method:'POST',headers:h,body:JSON.stringify(body||{})})}catch(e){const x=new Error('network');x.status=0;throw x}const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const x=new Error((j&&(j.message||j.msg||j.error_description))||('HTTP '+r.status));x.status=r.status;throw x}return j}
 const rpc=(f,a,t)=>call('/rest/v1/rpc/'+f,a,t);
-const DAYS=['2026-12-28','2026-12-29','2026-12-30'],HOURS=Array.from({length:16},(_,i)=>540+30*i); /* 9:00 am … 4:30 pm start times, minutes after midnight */
+const DAYS=['2027-01-04','2027-01-05','2027-01-06'],HOURS=Array.from({length:16},(_,i)=>540+30*i); /* 9:00 am … 4:30 pm start times, minutes after midnight */
 const key=(d,m)=>d+'T'+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const dayName=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long'});
 const dayShort=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -226,7 +227,7 @@ $('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-k]');con
  if(b||d)drawGrid()});
 for(const i of['pno','jno'])$(i).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
 const msg=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className='pmsg '+(ok?'ok':'err')};
-const ERR={bad_number:'The student number must be exactly 6 digits.',bad_name:'Please write your full name.',bad_slots:'Something went wrong with the times. Reload the page and try again.',closed:'This poll is closed. Dr. Ebdah has already chosen a time.',already:'We already have your details. Thank you!'};
+const ERR={bad_number:'The student number must be exactly 6 digits.',bad_name:'Please write your full name.',bad_slots:'Something went wrong with the times. Reload the page and try again.',closed:'This form is closed. The deadline was the end of Thursday, 31 December 2026. Please contact Dr. Ebdah.',already:'We already have your details. Thank you!'};
 async function loadCount(){try{const p=await rpc('spot_get_poll',{p_id:POLL});$('pcount').textContent=p.open?`${p.responses} response${p.responses===1?'':'s'} so far`:'Poll closed';if(!p.open)$('psend').disabled=true}catch(e){$('pcount').textContent='Responses will appear when you are online.'}}
 $('pform').addEventListener('submit',async e=>{e.preventDefault();
  const no=$('pno').value.trim(),name=$('pname').value.trim();
@@ -238,7 +239,7 @@ $('pform').addEventListener('submit',async e=>{e.preventDefault();
   msg('pmsg','Saved. Thank you! You can change your times and send again at any time.',true);try{localStorage.setItem('spot:me',JSON.stringify({no,name,sel:[...sel]}))}catch(_){}loadCount()}
  catch(err){msg('pmsg',err.status===0?'No internet connection. Try again.':'Error: '+err.message)}
  finally{$('psend').disabled=false}});
-try{const me=JSON.parse(localStorage.getItem('spot:me')||'null');if(me){$('pno').value=me.no;$('pname').value=me.name;me.sel.forEach(k=>sel.add(k))}}catch(_){}
+try{const me=JSON.parse(localStorage.getItem('spot:me')||'null');if(me){$('pno').value=me.no;$('pname').value=me.name;const ok=new Set(DAYS.flatMap(d=>HOURS.map(h=>key(d,h))));me.sel.forEach(k=>ok.has(k)&&sel.add(k))}}catch(_){}
 drawGrid();loadCount();
 /* ---- waitlist ---- */
 $('jform').addEventListener('submit',async e=>{e.preventDefault();const no=$('jno').value.trim();if(!/^\d{6}$/.test(no)){msg('jmsg',ERR.bad_number);return}
