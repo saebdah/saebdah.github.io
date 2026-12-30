@@ -4,7 +4,7 @@ const el=SwUI.el,{lerp,ease,bump,cl}=SwModel,cred=(...a)=>SwTreatment.cred(...a)
 const dark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
 const holdBtn=(b,on)=>{const f=v=>e=>{if(e.type==='keydown'||e.type==='keyup'){if(e.key!==' '&&e.key!=='Enter')return;e.preventDefault();if(e.repeat)return}else if(e.type==='pointerdown')b.setPointerCapture(e.pointerId);b.classList.toggle('down',v);on(v)};b.onpointerdown=f(true);b.onpointerup=b.onpointercancel=b.onlostpointercapture=f(false);b.onkeydown=f(true);b.onkeyup=f(false);b.onblur=f(false);b.oncontextmenu=e=>e.preventDefault()};
 const loop=f=>{let raf=0,last=performance.now(),dead=false;const s=n=>{if(dead)return;f(Math.min(.1,(n-last)/1000));last=n;raf=requestAnimationFrame(s)};raf=requestAnimationFrame(s);return()=>{dead=true;cancelAnimationFrame(raf)}};
-const fig=(src,alt,t,u,w)=>{const f=el('figure','pic'),i=el('img');i.src=src;i.alt=alt;i.loading='lazy';if(w)i.style.maxWidth=w+'px';f.append(i,cred(t,u));return f};
+const fig=(src,alt,w)=>{const f=el('figure','pic'),i=el('img');i.src=src;i.alt=alt;i.loading='lazy';if(w)i.style.maxWidth=w+'px';f.append(i);return f};
 const sel=(label,opts,on)=>{const l=el('label','fld',label+' '),s=el('select','q');opts.forEach(([v,n])=>{const o=el('option','',n);o.value=v;s.append(o)});s.onchange=()=>on(s.value);l.append(s);return l};
 function iopi(box){
  let P=0,want=false,max=30,who=30,at='front',peak=0,trials=[],target=0,held=0,reps=0,armed=true,eff=1,wob=0;
@@ -25,7 +25,7 @@ function iopi(box){
   if(target){if(P>=target-.5){held+=d;if(held>=3&&armed){armed=false;reps++;say()}}else{held=0;if(P<target*.4)armed=true}}
   const q=Math.round(P*2);if(q!==iopi.q){iopi.q=q;m.redraw()}});
  say();box.append(st,dev,row,msg,tr,tg,el('p','meta','Readings are simulated. “Weak tongue” and “Healthy adult” are example values, not norms. Training at 60 to 80% of the maximum comes from Robbins and colleagues, as described by Steele and colleagues. The 3-second hold is an example.'),
-  fig('img/iopi.jpg','The Iowa Oral Performance Instrument with its bulb, and the bulb at the front and at the back of the palate','Franciotti and colleagues 2022, Figure 1, CC BY 4.0.','https://pmc.ncbi.nlm.nih.gov/articles/PMC9496474/'));
+  fig('img/iopi.jpg','The Iowa Oral Performance Instrument with its bulb, and the bulb at the front and at the back of the palate'));
  const n=el('p','','The Tongueometer uses the same idea. A bulb connects to a small sensor, and an app on a phone or tablet shows the pressure, the target and the progress. ');const a=el('a','','Tongueometer website');a.href='https://pisceshealth.com/tongueometer';a.target='_blank';a.rel='noopener';n.append(a);box.append(n);
  return{leave(){stop();m.destroy()}}}
 function semg(box){
@@ -41,7 +41,7 @@ function semg(box){
   const g=c.getContext('2d'),Y=v=>h-34-v*2.05,X=s=>44+(w-54)*(1-(t-s)/W);g.setTransform(r,0,0,r,0,0);g.fillStyle='#0b1622';g.fillRect(0,0,w,h);g.font='500 13px Inter,system-ui,sans-serif';g.fillStyle='#a9b8c8';g.textBaseline='middle';for(const v of[0,25,50,75,100]){g.fillRect(44,Y(v),w-54,.5);g.fillText(v,12,Y(v))}g.fillText('Muscle activity under the chin (simulated units). The screen shows 8 seconds.',44,h-13,w-54);
   if(target){g.setLineDash([8,6]);g.strokeStyle='#ffd34d';g.lineWidth=2;g.beginPath();g.moveTo(44,Y(target));g.lineTo(w-10,Y(target));g.stroke();g.setLineDash([]);g.fillStyle='#ffd34d';g.fillText('Target',50,Y(target)-11)}
   g.strokeStyle='#6fd0ff';g.lineWidth=2;g.lineJoin='round';g.beginPath();buf.forEach(([s,v],i)=>i?g.lineTo(X(s),Y(v)):g.moveTo(X(s),Y(v)));g.stroke()});
- say();box.append(c,row,msg,lab,el('p','meta','The signal is simulated. The target percentage is an example. Choose it for each patient.'),fig('img/semg.jpg','Two recording electrodes between the chin and the hyoid bone, and one reference electrode at the side','Electrode placement: Archer and colleagues 2020, Figure 1, CC BY 4.0.','https://pmc.ncbi.nlm.nih.gov/articles/PMC8004490/',380));
+ say();box.append(c,row,msg,lab,el('p','meta','The signal is simulated. The target percentage is an example. Choose it for each patient.'),fig('img/semg.jpg','Two recording electrodes between the chin and the hyoid bone, and one reference electrode at the side',380));
  return{leave:stop}}
 function emst(box){
  const c=el('canvas','trace');c.setAttribute('role','img');c.setAttribute('aria-label','Drawing of an expiratory trainer with a spring valve. Simulated.');let mep=70,pc=75,P=0,want=false,n=0,counted=false,open=0,k=0,eff=1;

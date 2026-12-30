@@ -37,6 +37,16 @@ section{padding:54px 0;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
+<style>
+/* The way back, first on every page, and the short footer. Same block on every page of the site. */
+.way{background:#061b3a;color:#fff;font:600 14px/1.3 Inter,system-ui,sans-serif}
+.way .wrap{display:flex;align-items:center;gap:8px;min-height:52px}
+.way a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.way a:first-child{flex:none;margin-left:-14px}.way a:hover{background:rgba(255,255,255,.14)}.way a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.way svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.site-foot{font:14px/1.6 Inter,system-ui,sans-serif}.site-foot p{margin:0}.site-foot b{font-weight:600}
+.site-foot .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}.site-foot .links a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+</style>
 <a class="skip" href="#research">Skip to content</a>
 
 <style>
@@ -263,7 +273,7 @@ footer{background:var(--spartan);color:#b9d3c7;font-size:13.5px;padding:0 0 30px
  <div class="prof"><a href="https://scholar.google.com/citations?user=Z9Smv1QAAAAJ" rel="me noopener" target="_blank"><i aria-hidden="true">GS</i>Google Scholar</a><a href="https://orcid.org/0000-0001-7460-987X" rel="me noopener" target="_blank"><i aria-hidden="true">iD</i>ORCID</a><a href="https://www.researchgate.net/profile/Soud-Ebdah-2" rel="me noopener" target="_blank"><i aria-hidden="true">RG</i>ResearchGate</a><a href="https://www.linkedin.com/in/soud-ebdah/" rel="me noopener" target="_blank"><i aria-hidden="true">in</i>LinkedIn</a></div>
  <p style="margin-top:18px">Department of Rehabilitation Sciences, Faculty of Applied Medical Sciences, Jordan University of Science and Technology, Irbid, Jordan</p>
 </div></section>
-<footer><div class="wrap">© 2026 Soud Ebdah · Jordan University of Science and Technology · <a href="spot/" style="color:inherit">SPOT</a> · <a href="https://saebdah.github.io/voice-lab/" style="color:inherit">Voice Listening Lab</a></div></footer>
+<footer class="site-foot"><div class="wrap"><p><b>Developed by Dr. Soud Ebdah, SLP</b> · Jordan University of Science and Technology</p><p>Copyright © 2026 Soud Ebdah</p><div class="links"><a href="#top">Home</a><a href="spot/">SPOT</a><a href="/voice-lab/">Voice Listening Lab</a><a href="/credits/">Credits &amp; references</a><a href="mailto:saebdah@just.edu.jo">Contact</a></div></div></footer>
 <a href="#top" id="totop" aria-label="Back to top">↑</a>
 <style>#totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-decoration:none;font:600 20px Inter,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}#totop.on{opacity:1;pointer-events:auto}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
 <script>{const b=document.getElementById('totop');addEventListener('scroll',()=>b.classList.toggle('on',scrollY>600),{passive:true})}</script>

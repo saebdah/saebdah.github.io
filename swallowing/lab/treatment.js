@@ -135,7 +135,7 @@ function side(box,x){
  const N=SwModel.build(x.norm?{bolus:0}:{});
  const show=i=>{[...seg.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const[t,o]=modes[i][1];cap.textContent=t;const S=SwModel.build(o);if(x.fig)S.extra=x.fig==='ball'?ball:bed;rng.max=S.T;tl&&tl.set(S,x.prob&&i===0?null:N);m.set(S);m.play()};
  modes.forEach((q,i)=>{const b=el('button','',q[0]);b.onclick=()=>show(i);seg.append(b)});if(modes.length<2)seg.hidden=true;show(modes.length-1);
- box.append(cred('Illustration: Patrick J. Lynch, medical illustrator, CC BY 2.5. Changed: cut into moving parts. The movement, the vocal folds, the food and the times are simulated.','https://commons.wikimedia.org/wiki/File:Head_lateral_mouth_anatomy.jpg'));
+ box.append(cred('The movement, the vocal folds, the food and the times are simulated.'));
  return{leave:()=>m.destroy(),m,show}}
 function ball({g,p}){const y=lerp(1120,1168,cl((p.fl-3)/9)),q=1-.16*cl((p.fl-3)/9);g.save();g.fillStyle='#4f7396';g.beginPath();g.moveTo(0,1210);g.lineTo(0,1196);g.quadraticCurveTo(330,1150,640,1168);g.lineTo(640,1210);g.fill();g.translate(330,y-108);g.scale(1/Math.sqrt(q),q);const f=g.createRadialGradient(-35,-40,10,0,0,125);f.addColorStop(0,'#ffe3a8');f.addColorStop(.5,'#e5a23c');f.addColorStop(1,'#a8641a');g.fillStyle=f;g.beginPath();g.arc(0,0,118,0,7);g.fill();g.restore()}
 function bed({g}){g.save();g.fillStyle='#8aa0b8';g.beginPath();g.roundRect(0,1000,1130,44,10);g.fill();g.fillStyle='#5d7590';g.fillRect(0,1044,1130,26);g.restore()}
@@ -174,7 +174,7 @@ function scope(box,x){
  const step=n=>{raf=0;if(dead)return;if(on){t+=Math.min(.1,(n-last)/1000);if(t>=D){t=D;on=false}}last=n;draw();play.textContent=on?'Pause':t>=D?'Play again':'Play';rng.value=t;if(on)raf=requestAnimationFrame(step)},go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
  const ctl=el('div','ctl'),play=el('button','btn1','Play'),rng=el('input');rng.type='range';rng.min=0;rng.max=D;rng.step=.02;rng.setAttribute('aria-label','Position in the clip');rng.oninput=()=>{t=+rng.value;on=false;go()};play.onclick=()=>{if(t>=D)t=0;on=!on;go()};ctl.append(play,rng);
  const show=i=>{m=i;[...seg.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cap.textContent=i?x.tech:x.prob;t=0;on=true;go()};['The problem','With the strategy'].forEach((n,i)=>{const b=el('button','',n);b.onclick=()=>show(i);seg.append(b)});
- box.append(seg,cap,st,ctl,el('p','meta','The view is from above, through an endoscope. The front of the neck is at the bottom. The patient’s left is on the right of the picture. The small head shows the head position.'+(x.mode==='tilt'?' It is seen from the front.':' It is seen from above.')),cred('Photograph: melvil, CC BY-SA 4.0, turned. The food, the closing of one side and the white-out are simulated.','https://commons.wikimedia.org/wiki/File:Vocal_folds-201611.jpg'));show(1);
+ box.append(seg,cap,st,ctl,el('p','meta','The view is from above, through an endoscope. The front of the neck is at the bottom. The patient’s left is on the right of the picture. The small head shows the head position.'+(x.mode==='tilt'?' It is seen from the front.':' It is seen from above.')),cred('The larynx is a real photograph. The food, the closing of one side and the white-out are simulated.'));show(1);
  return{leave(){dead=true;cancelAnimationFrame(raf)},seek(i,v){m=i;t=v;on=false;show&&([...seg.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j)));draw()}}}
 return{TECH,T,SRC,side,scope,cred,
  mount(r){root=r;r.replaceChildren(el('h2','','Strategies lab'),el('p','lead2','Choose a strategy. Watch the problem, then watch what the strategy changes. The movement is simulated.'));
@@ -185,7 +185,6 @@ return{TECH,T,SRC,side,scope,cred,
    try{stage=x.v==='side'?side(a,x):x.v==='scope'?scope(a,x):SwDevices[x.v](a,x)}catch(e){a.append(el('p','note','The moving picture could not start. The notes still work.'));console.error(e)}
    const say=el('div','say');say.append(el('h4','','Say to the patient'),el('p','',x.say));i.append(say);
    for(const[k,n]of[['does','What the clinician does'],['see','What you see'],['assess','What you assess'],['helps','Helps with'],['care','Be careful']]){const d=el('div','inf'+(k==='care'?' warn':''));d.append(el('h4','',n),el('p','',x[k]));i.append(d)}
-   const s=el('div','inf');s.append(el('h4','','Sources'));for(const k of x.src){const p=el('p','srcp'),A=el('a','',SRC[k][0]);A.href=SRC[k][1];A.target='_blank';A.rel='noopener';p.append(A);s.append(p)}i.append(s);
    if(go)main.scrollIntoView({block:'start'})};
   open(cur||T[1])},
  leave(){if(stage)stage.leave();stage=null},_open(id){cur=T.find(x=>x.id===id);this.leave();this.mount(root)},_stage:()=>stage}})();

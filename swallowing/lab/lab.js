@@ -1,7 +1,7 @@
 /* Shell of the Swallowing lab. Loads only after the instructor gate opens. */
 window.SwUI={el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}};
 SwGate.ready.then(async()=>{
- const V='2',add=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=f+'?v='+V;s.onload=ok;s.onerror=no;document.head.append(s)});
+ const V='3',add=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=f+'?v='+V;s.onload=ok;s.onerror=no;document.head.append(s)});
  const view=document.getElementById('view');
  try{for(const f of['library.js','cases.js','pas.js','glossary.js','model.js','treatment.js','devices.js','cranial.js'])await add(f)}catch(e){view.textContent='Could not load the page. Check the connection and reload.';return}
  const M={library:SwLibrary,cases:SwCases,pas:SwPAS,glossary:SwGlossary,treatment:SwTreatment,assessment:SwCranial};let cur=null;

@@ -89,14 +89,14 @@ function mount(root){
  ui.range=el('input');Object.assign(ui.range,{type:'range',min:0,max:T,step:.02,value:0});ui.range.setAttribute('aria-label','Position in the clip');ui.range.oninput=()=>{t=+ui.range.value;playing=false;ui.play.textContent='Play';kick()};
  const lb=el('button','btn2','Show landmarks');lb.setAttribute('aria-pressed','false');lb.onclick=()=>{labels=!labels;lb.setAttribute('aria-pressed',labels);lb.textContent=labels?'Hide landmarks':'Show landmarks';kick()};
  const ctl=el('div','ctl');ctl.append(ui.play,ui.range,lb);
- const cr=el('p','credit','Real larynx photograph with SIMULATED material and movement. Photo: melvil, ');const a=el('a','','Wikimedia Commons');a.href='https://commons.wikimedia.org/wiki/File:Vocal_folds-201611.jpg';a.target='_blank';a.rel='noopener';cr.append(a,', CC BY-SA 4.0, turned 180 degrees. The front of the larynx is at the bottom.');
+ const cr=el('p','credit','Real larynx photograph with SIMULATED material and movement. The front of the larynx is at the bottom.');
  L.append(cv,ui.phase,ctl,cr);
  ui.opts=el('div','opts');for(let i=1;i<9;i++){const b=el('button','pasopt');b.append(el('b','',i),el('span','',SCALE[i]));b.onclick=()=>answer(i,b);ui.opts.append(b)}
  ui.score=el('p','meta','No clips scored yet');ui.fb=el('div','fb');ui.fb.setAttribute('aria-live','polite');ui.next=el('button','btn1','Next clip');ui.next.onclick=next;
  R.append(el('h3','','What is the score?'),ui.opts,ui.fb,ui.next,ui.score);grid.append(L,R);root.append(grid);
  const n=el('div','note');n.append(el('p','','What the examiner does: keeps the scope above the larynx, gives a measured bolus, and watches before and after the white-out. What the examiner sees: where the material lies and whether it moves. What the examiner assesses: depth, ejection, and the patient’s response.'),
   el('p','','The numbers rank events. They are not measurements, so an 8 is not twice as bad as a 4. The score says nothing about how much was aspirated. It was developed for videofluoroscopy and is also used with FEES.'));
- const s=el('p','meta','Scale: Rosenbek et al., 1996. Wording shortened from the table in ');const sa=el('a','','Steele and Grace-Martin, 2017');sa.href='https://pmc.ncbi.nlm.nih.gov/articles/PMC5608795';sa.target='_blank';sa.rel='noopener';s.append(sa,'.');n.append(s);root.append(n);
+ const s=el('p','meta','Scale: Rosenbek et al., 1996. Wording shortened.');n.append(s);root.append(n);
  done=exact=0;deck=[];c=null;next()}
 return{mount,leave(){alive=false;playing=false;cancelAnimationFrame(raf);raf=0},_test:{set(p,x){deck=[p];next();playing=false;t=x;draw()}}}
 })();

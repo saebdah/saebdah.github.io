@@ -67,6 +67,17 @@ footer{background:var(--spartan);color:#dcebe4;font-size:14.5px;padding:26px 0}f
 <style>html.gated body>*:not(#swgate){display:none!important}</style>
 </head>
 <body>
+<style>
+/* The way back, first on every page, and the short footer. Same block on every page of the site. */
+.way{background:#061b3a;color:#fff;font:600 14px/1.3 Inter,system-ui,sans-serif}
+.way .wrap{display:flex;align-items:center;gap:8px;min-height:52px}
+.way a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.way a:first-child{flex:none;margin-left:-14px}.way a:hover{background:rgba(255,255,255,.14)}.way a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.way svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.site-foot{font:14px/1.6 Inter,system-ui,sans-serif}.site-foot p{margin:0}.site-foot b{font-weight:600}
+.site-foot .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}.site-foot .links a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+</style>
+<div class="way" role="navigation" aria-label="Way back"><div class="wrap"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>Home</a><a href="../lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Swallowing lab</span></a></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <style>
 nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -78,9 +89,8 @@ nav.top a:hover{background:var(--soft)}
 @media(max-width:760px){nav.top a{padding:8px 7px;font-size:14px}}
 @media(max-width:430px){nav.top a.brand{display:none}nav.top .wrap{justify-content:space-between}nav.top a.brand+a{order:-2}nav.top a.sw{order:-1}}
 </style>
-<nav class="top"><div class="wrap"><a href="../../" class="brand">Soud Ebdah</a><a href="../../">Home</a><a href="../../#research">Research</a><a href="../../#projects">Projects</a><a href="../../#publications">Publications</a><a class="sw" href="../" aria-current="page">Swallowing</a><a class="opt" href="../../#presentations">Presentations</a><a class="opt" href="../../#teaching">Teaching</a><a href="../../#contact">Contact</a></div></nav>
+<nav class="top"><div class="wrap"><a href="../../" class="brand">Soud Ebdah</a><a href="../../#research">Research</a><a href="../../#projects">Projects</a><a href="../../#publications">Publications</a><a class="sw" href="../" aria-current="page">Swallowing</a><a class="opt" href="../../#presentations">Presentations</a><a class="opt" href="../../#teaching">Teaching</a><a href="../../#contact">Contact</a></div></nav>
 <main id="main"><div class="wrap">
-<p class="ui" style="margin:0 0 14px;font-size:15px"><a href="../lab/">Back to the Swallowing lab</a></p>
 <h1>IDDSI testing simulator</h1>
 <p class="lead">Test a drink or a food the way you would in the clinic or kitchen, then decide its IDDSI level.</p>
 <div class="opts"><fieldset class="seg"><legend>Mode</legend><label><input type="radio" name="mode" value="learn" checked><span>Learn</span></label><label><input type="radio" name="mode" value="practice"><span>Practice</span></label></fieldset><fieldset class="seg"><legend>Serving for</legend><label><input type="radio" name="who" value="adult" checked><span>Adult</span></label><label><input type="radio" name="who" value="child"><span>Child</span></label></fieldset></div>
@@ -105,13 +115,9 @@ nav.top a:hover{background:var(--soft)}
 <ul><li>The sample names are examples only. Real products and recipes vary, so test each one yourself, at the temperature you will serve it.</li>
 <li>Passing a test confirms the texture. It does not show that the texture is safe for a particular patient. That needs a swallowing evaluation.</li>
 <li>For the flow test, use a 10 mL syringe whose 0 to 10 mL scale is 61.5 mm long. Barrels differ between brands.</li></ul>
-<h3>Sources</h3>
-<ul><li>Test criteria, summarised in our own words: © The International Dysphagia Diet Standardisation Initiative, <a href="https://www.iddsi.org/framework/">IDDSI Framework</a> and <a href="https://irp.cdn-website.com/fb094fe2/files/uploaded/V2-2DetailedDefinitionsEnglishApr2026.pdf">Detailed Definitions 2.2, April 2026</a>. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
-<li>Syringe check and water emptying time: <a href="https://www.iddsi.org/FAQ/Testing-Methods">IDDSI testing methods FAQ</a>.</li>
-<li>Drawings and animations: made for this page. They are not photographs.</li></ul>
-<p>This is NOT an official IDDSI resource, educational material or education program. See <a href="https://www.iddsi.org/">www.iddsi.org</a> for current information and the official test videos.</p></div></section>
+<p>The test criteria come from the IDDSI Framework, summarised in our own words. This is NOT an official IDDSI resource, educational material or education program. See <a href="https://www.iddsi.org/">www.iddsi.org</a> for current information and the official test videos.</p></div></section>
 </main>
-<footer><div class="wrap">© 2026 Soud Ebdah · Jordan University of Science and Technology · <a href="mailto:saebdah@just.edu.jo">saebdah@just.edu.jo</a></div></footer>
+<footer class="site-foot"><div class="wrap"><p><b>Developed by Dr. Soud Ebdah, SLP</b> · Jordan University of Science and Technology</p><p>Copyright © 2026 Soud Ebdah</p><div class="links"><a href="/">Home</a><a href="../lab/">Swallowing lab</a><a href="/credits/#iddsi">Credits &amp; references</a><a href="mailto:saebdah@just.edu.jo">Contact</a></div></div></footer>
 <script src="../lab/gate.js"></script>
 <script src="sim.js"></script>
 <script src="/account.js?v=1" defer></script>
