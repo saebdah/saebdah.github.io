@@ -110,41 +110,53 @@ nav.top a:hover{background:var(--soft)}
 </div></section>
 
 <style>
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}
 .pcard{display:flex;flex-direction:column;background:var(--soft);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .pimg{display:block;aspect-ratio:16/9;background:var(--deep);overflow:hidden}
 .pimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .pimg.logo{display:grid;place-items:center;background:linear-gradient(135deg,#0b2a55,#123a6e)}
 .pimg.logo img{width:auto;height:auto;max-width:48%;max-height:86%;object-fit:contain;border-radius:50%;background:#fff;padding:6px}
-.pbody{display:flex;flex-direction:column;flex:1;padding:22px 24px 26px}
-.pbody h3{font-size:24px}
-.pbody ul{padding-left:20px;margin:4px 0 18px}.pbody li{margin:4px 0}
+.pbody{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.pbody h3{font-size:23px}
+.pbody p{margin:0 0 20px;font-size:16.5px;line-height:1.5}
 .pbody .btn{margin-top:auto;align-self:flex-start}
 .tag{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--wine);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 11px;margin-bottom:10px}
 .tag.t2{color:var(--red)}
-.cheer{font-weight:600;color:var(--red);margin:0 0 16px}
 .btn.w{background:var(--wine);color:light-dark(#fff,#0b1a2e)}
 .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin-top:26px;padding:0;list-style:none}
 .plist li{border-top:1px solid var(--line);padding:10px 0}
-@media(max-width:860px){.pgrid,.plist{grid-template-columns:minmax(0,1fr)}}
+.pimg.model{position:relative}.pimg.model span{position:absolute;left:12px;bottom:10px;padding:2px 9px;border-radius:99px;background:rgba(6,27,58,.78);color:#fff;font:500 12px/1.5 Inter,system-ui,sans-serif}
+.pbody .soon{display:inline-flex;align-items:center;align-self:flex-start;min-height:46px;margin:auto 0 0;padding:0 18px;border:1.5px dashed var(--mut);border-radius:99px;color:var(--mut);font:600 15px Inter,system-ui,sans-serif}
+@media(max-width:1080px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.plist{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="projects"><div class="wrap">
  <h2>Projects</h2>
- <p class="mut" style="max-width:760px;margin-top:0">Current work in teaching and student research. Each project has its own page.</p>
+ <p class="mut" style="max-width:760px;margin-top:0">Current work in teaching and research.</p>
  <div class="pgrid">
-  <article class="pcard">
+  <article class="pcard" id="voice-listening-lab">
    <a class="pimg" href="https://saebdah.github.io/voice-lab/" tabindex="-1" aria-hidden="true"><img src="voice-lab.jpg" alt="" width="1280" height="760" loading="lazy"></a>
    <div class="pbody"><span class="tag">Teaching tool</span><h3>Voice Listening Lab</h3>
-    <p>A web app for training auditory-perceptual voice evaluation. Students rate real voices from the Perceptual Voice Qualities Database on CAPE-V and GRBAS, then see where their judgment sits among expert clinicians.</p>
-    <ul><li>Comparison with every expert rating, plus a spectrogram of each voice</li><li>Personal bias profile and hidden re-rating to build consistency</li><li>Assignments with deadlines and an instructor dashboard</li><li>Students record and analyse their own voice</li></ul>
-    <a class="btn w" href="https://saebdah.github.io/voice-lab/">Open Voice Listening Lab</a></div>
+    <p>Train your ear to judge voice quality. Rate real voices, then compare your ratings with those of expert clinicians.</p>
+    <a class="btn w" href="https://saebdah.github.io/voice-lab/" aria-label="Open Voice Listening Lab">Open the lab</a></div>
   </article>
-  <article class="pcard">
+  <article class="pcard" id="voice-production-lab">
+   <div class="pimg model"><img src="voice-production-lab.jpg" alt="Three-dimensional computer model of the larynx with its cartilages, muscles and nerves" width="1200" height="675" loading="lazy"><span>3D computer model</span></div>
+   <div class="pbody"><span class="tag">Teaching tool</span><h3>Voice Production Lab</h3>
+    <p>See and hear how the voice is made. Follow the breath from the lungs to the vocal folds to the lips, then learn what each voice test shows.</p>
+    <p class="soon">Coming soon</p></div>
+  </article>
+  <article class="pcard" id="swallowing-lab">
+   <div class="pimg model"><img src="swallowing-lab.jpg" alt="Side view of the mouth and throat, medical illustration" width="1000" height="562" loading="lazy"><span>Medical illustration</span></div>
+   <div class="pbody"><span class="tag">Teaching tool</span><h3>Swallowing Lab</h3>
+    <p>See how a swallow works. Follow food and drink from the lips to the esophagus, then learn how swallowing is assessed.</p>
+    <p class="soon">Coming soon</p></div>
+  </article>
+  <article class="pcard" id="spot">
    <a class="pimg logo" href="spot/" tabindex="-1" aria-hidden="true"><img src="spot/spot-logo.jpg" alt="" width="640" height="640" loading="lazy"></a>
-   <div class="pbody"><span class="tag t2">Research team</span><h3>SPOT · Swallowing and Phonation Overlap Team</h3>
-    <p>Dr. Ebdah's student research team at Jordan University of Science and Technology, exploring the connections between voice and swallowing. In its first semester SPOT reached its full initial capacity of 25 student research assistants.</p>
-    <ul><li>First team meeting: 4–6 January 2027 (students reply by 31 December 2026)</li><li>Semester agenda, ongoing projects and members</li><li>Waitlist for students who want to join</li></ul>
-    <p class="cheer">Go SPOT! · Connect the dots!</p>
+   <div class="pbody"><span class="tag t2">Research team</span><h3>SPOT</h3>
+    <p>The Swallowing and Phonation Overlap Team at Jordan University of Science and Technology explores how voice and swallowing connect.</p>
     <a class="btn w" href="spot/">Visit SPOT</a></div>
   </article>
  </div>
