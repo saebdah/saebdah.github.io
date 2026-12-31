@@ -12,7 +12,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
 h1{font-size:clamp(40px,5.4vw,68px)}h2{font-size:clamp(30px,3.5vw,44px)}h3{font-size:24px;letter-spacing:-.012em}
-a{color:var(--link);text-underline-offset:3px}img{max-width:100%}
+/* links: colour and weight, no underline until hover */
+a{color:var(--link);font-weight:600;text-decoration:none;text-underline-offset:4px}:where(p,li,td,figcaption) a:where(:not(.btn,.chip)):hover{text-decoration:underline}img{max-width:100%}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
 .mut{color:var(--mut)}.small{font-size:15px}.hide{display:none!important}
@@ -42,7 +43,7 @@ nav.top .home{gap:7px}nav.top .home svg,.back svg{flex:none;width:18px;height:18
 .soon{display:inline-flex;align-items:center;gap:9px;min-height:36px;font-weight:600;font-size:16px}.soon::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
 
 /* sections that open */
-.open-all{min-height:44px;padding:0;border:0;background:none;color:var(--link);font:600 16px "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.open-all{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font:600 15.5px "Hanken Grotesk",sans-serif;cursor:pointer}.open-all:hover{background:var(--ink);color:var(--bg)}
 .sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
 .fold{border-top:1px solid var(--line)}.fold:last-of-type{border-bottom:1px solid var(--line)}
 .fold>summary{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 40px;gap:4px 28px;align-items:center;padding:19px 0;cursor:pointer;list-style:none}

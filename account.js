@@ -46,7 +46,7 @@
 #acct input{width:100%;min-height:48px;padding:0 13px;border:1.5px solid light-dark(#8693a3,#66758a);border-radius:10px;background:var(--bg,#fff);color:inherit;font:16px var(--font,Inter),system-ui,sans-serif}
 #acct .go{min-height:48px;border:0;border-radius:99px;background:#0b2a55;color:#fff;font:600 15.5px var(--font,Inter),system-ui,sans-serif;cursor:pointer}
 #acct .go:hover{background:#123a6e}#acct .go:disabled{opacity:.6;cursor:default}
-#acct .lnk{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--wine,var(--ink));font:600 14.5px var(--font,Inter),system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#acct .lnk{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--wine,var(--ink));font:600 14.5px var(--font,Inter),system-ui,sans-serif;text-decoration:none;cursor:pointer}
 #acct .err{color:light-dark(#b00d28,#ff8b9a);font-weight:500}#acct .err:empty{display:none}
 #acct .pages{display:grid;margin:0;padding:0;list-style:none}
 #acct .pages a{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:60px;padding:9px 4px;border-top:1px solid var(--line,#e3e8ee);color:inherit;text-decoration:none}
