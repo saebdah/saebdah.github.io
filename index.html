@@ -110,7 +110,7 @@ nav.top a:hover{background:var(--soft)}
 </div></section>
 
 <style>
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
 .pcard{display:flex;flex-direction:column;background:var(--soft);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .pimg{display:block;aspect-ratio:16/9;background:var(--deep);overflow:hidden}
 .pimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
@@ -126,11 +126,14 @@ nav.top a:hover{background:var(--soft)}
 .btn.w{background:var(--wine);color:light-dark(#fff,#0b1a2e)}
 .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin-top:26px;padding:0;list-style:none}
 .plist li{border-top:1px solid var(--line);padding:10px 0}
-@media(max-width:860px){.pgrid,.plist{grid-template-columns:minmax(0,1fr)}}
+.pimg.model{position:relative}.pimg.model span{position:absolute;left:12px;bottom:10px;padding:2px 9px;border-radius:99px;background:rgba(6,27,58,.78);color:#fff;font:500 12px/1.5 Inter,system-ui,sans-serif}
+.soon{display:inline-flex;align-items:center;align-self:flex-start;min-height:46px;margin:auto 0 0;padding:0 20px;border:1.5px dashed var(--mut);border-radius:99px;color:var(--mut);font:600 15px Inter,system-ui,sans-serif}
+@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.plist{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="projects"><div class="wrap">
  <h2>Projects</h2>
- <p class="mut" style="max-width:760px;margin-top:0">Current work in teaching and student research. Each project has its own page.</p>
+ <p class="mut" style="max-width:760px;margin-top:0">Current work in teaching and student research.</p>
  <div class="pgrid">
   <article class="pcard">
    <a class="pimg" href="https://saebdah.github.io/voice-lab/" tabindex="-1" aria-hidden="true"><img src="voice-lab.jpg" alt="" width="1280" height="760" loading="lazy"></a>
@@ -138,6 +141,13 @@ nav.top a:hover{background:var(--soft)}
     <p>A web app for training auditory-perceptual voice evaluation. Students rate real voices from the Perceptual Voice Qualities Database on CAPE-V and GRBAS, then see where their judgment sits among expert clinicians.</p>
     <ul><li>Comparison with every expert rating, plus a spectrogram of each voice</li><li>Personal bias profile and hidden re-rating to build consistency</li><li>Assignments with deadlines and an instructor dashboard</li><li>Students record and analyse their own voice</li></ul>
     <a class="btn w" href="https://saebdah.github.io/voice-lab/">Open Voice Listening Lab</a></div>
+  </article>
+  <article class="pcard" id="voice-production-lab">
+   <div class="pimg model"><img src="voice-production-lab.jpg" alt="Three-dimensional computer model of the larynx with its cartilages, muscles and nerves" width="1200" height="675" loading="lazy"><span>3D computer model</span></div>
+   <div class="pbody"><span class="tag">Teaching tool</span><h3>Voice Production Lab</h3>
+    <p>An interactive lab on how the voice is made and how it is examined. Students follow the breath from the lungs to the vocal folds to the lips, then learn what each voice test shows.</p>
+    <ul><li>A 3D larynx with muscles and nerves to move and test</li><li>Power, source and filter, with sound that changes as you adjust them</li><li>Endoscopy and stroboscopy, step by step</li><li>Acoustics, aerodynamics, EGG and EMG</li><li>Practice patients: find the problem</li></ul>
+    <p class="soon">Coming soon</p></div>
   </article>
   <article class="pcard">
    <a class="pimg logo" href="spot/" tabindex="-1" aria-hidden="true"><img src="spot/spot-logo.jpg" alt="" width="640" height="640" loading="lazy"></a>
