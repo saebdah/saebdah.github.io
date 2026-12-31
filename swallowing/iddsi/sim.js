@@ -124,7 +124,7 @@ const DEFS = `<defs>
 <radialGradient id="hi" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
 <radialGradient id="plate" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#f4f6f7"/><stop offset=".78" stop-color="#d9dfe3"/><stop offset="1" stop-color="#fbfcfc"/></radialGradient>
 <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
-const txt = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-family="Inter,system-ui,sans-serif" font-size="15" fill="#1c2b39" ${o}>${s}</text>`;
+const txt = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-family=""Hanken Grotesk",system-ui,sans-serif" font-size="15" fill="#1c2b39" ${o}>${s}</text>`;
 const plate = (cx, cy, rx) => `<ellipse cx="${cx}" cy="${cy + 12}" rx="${rx}" ry="${rx * .17}" fill="#53626e" opacity=".35" filter="url(#soft)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx * .17}" fill="url(#plate)" stroke="#c2cbd1"/>`;
 function mound(cx, base, w, h, s, seed = 7) { // food heap standing on y = base
  if (h < 1 || w < 2) return '';
@@ -205,13 +205,13 @@ function sFlow() {
  if (step < 1) o += `<g opacity=".95"><rect x="${cx - 7}" y="8" width="14" height="66" fill="#e9eef1" stroke="#9fb0bb"/><rect x="${cx - 26}" y="4" width="52" height="8" rx="4" fill="#dfe6ea" stroke="#9fb0bb"/><rect x="${SY.x + 2}" y="72" width="${SY.w - 4}" height="14" rx="4" fill="#3b444c"/></g>`;
  // ruler
  o += `<g><rect x="196" y="${SY.top - 8}" width="42" height="${SY.zero - SY.top + 16}" rx="3" fill="#f7e9b8" stroke="#c4ac5d"/>`;
- for (let i = 0; i <= 61; i++) o += `<path d="M238 ${SY.zero - i * 4} h${i % 10 ? i % 5 ? -7 : -11 : -16}" stroke="#5b4c17" stroke-width=".9"/>` + (i % 10 ? '' : `<text x="200" y="${SY.zero - i * 4 + 4}" font-size="12" font-family="Inter,sans-serif" fill="#5b4c17">${i}</text>`);
+ for (let i = 0; i <= 61; i++) o += `<path d="M238 ${SY.zero - i * 4} h${i % 10 ? i % 5 ? -7 : -11 : -16}" stroke="#5b4c17" stroke-width=".9"/>` + (i % 10 ? '' : `<text x="200" y="${SY.zero - i * 4 + 4}" font-size="12" font-family=""Hanken Grotesk",system-ui,sans-serif" fill="#5b4c17">${i}</text>`);
  o += `<path d="M242 ${SY.top} H${SY.x - 4} M242 ${SY.zero} H${SY.x - 4}" stroke="#a3142b" stroke-dasharray="4 3"/></g>` + txt(180, 190, '61.5 mm', 'text-anchor="end" font-weight="600"');
  // finger on nozzle
  if (step >= 1 && phase !== 'run') o += `<path d="M${cx - 15} ${noz + 27} Q${cx - 17} ${noz + 10} ${cx + 2} ${noz + 10} Q${cx + 20} ${noz + 10} ${cx + 42} ${noz + 16} L560 ${noz + 30} V${noz + 66} L${cx + 30} ${noz + 44} Q${cx - 10} ${noz + 42} ${cx - 15} ${noz + 27}Z" fill="url(#glove)" stroke="#456fa3"/>`;
  // timer
  const a = clamp(tt / 10), an = a * 2 * Math.PI, over = tt > 10.05;
- o += `<g transform="translate(520 130)"><rect x="-8" y="-68" width="16" height="14" rx="3" fill="#6b7883"/><circle r="55" fill="#fff" stroke="#6b7883" stroke-width="5"/>` + (running && a > 0 ? a >= 1 ? `<circle r="44" fill="none" stroke="${over ? '#a3142b' : '#18453b'}" stroke-width="7"/>` : `<path d="M0 -44 A44 44 0 ${a > .5 ? 1 : 0} 1 ${44 * Math.sin(an)} ${-44 * Math.cos(an)}" fill="none" stroke="#0b3a75" stroke-width="7"/>` : '') + `<text text-anchor="middle" y="8" font-family="Inter,sans-serif" font-size="25" font-weight="600" fill="#1c2b39">${(running ? tt : 0).toFixed(1)}</text><text text-anchor="middle" y="26" font-family="Inter,sans-serif" font-size="12" fill="#566170">seconds</text></g>`;
+ o += `<g transform="translate(520 130)"><rect x="-8" y="-68" width="16" height="14" rx="3" fill="#6b7883"/><circle r="55" fill="#fff" stroke="#6b7883" stroke-width="5"/>` + (running && a > 0 ? a >= 1 ? `<circle r="44" fill="none" stroke="${over ? '#a3142b' : '#18453b'}" stroke-width="7"/>` : `<path d="M0 -44 A44 44 0 ${a > .5 ? 1 : 0} 1 ${44 * Math.sin(an)} ${-44 * Math.cos(an)}" fill="none" stroke="#0b3a75" stroke-width="7"/>` : '') + `<text text-anchor="middle" y="8" font-family=""Hanken Grotesk",system-ui,sans-serif" font-size="25" font-weight="600" fill="#1c2b39">${(running ? tt : 0).toFixed(1)}</text><text text-anchor="middle" y="26" font-family=""Hanken Grotesk",system-ui,sans-serif" font-size="12" fill="#566170">seconds</text></g>`;
  return o;
 }
 
@@ -269,7 +269,7 @@ function sSize() {
  o += `<path d="M120 ${gy + 1} V${gy + 4 * M - 1}" stroke="#a3142b" stroke-width="2"/><path d="M115 ${gy + 1} h10 M115 ${gy + 4 * M - 1} h10" stroke="#a3142b" stroke-width="2"/>` + txt(108, gy + 27, 'about 4 mm', 'text-anchor="end" font-weight="600"');
  // ruler
  o += `<rect x="215" y="352" width="400" height="46" rx="3" fill="#f7e9b8" stroke="#c4ac5d"/>`;
- for (let i = 0; i <= 35; i++) o += `<path d="M${222 + i * M} 352 v${i % 5 ? 9 : 17}" stroke="#5b4c17"/>` + (i % 5 ? '' : `<text x="${222 + i * M}" y="386" text-anchor="middle" font-size="13" font-family="Inter,sans-serif" fill="#5b4c17">${i}</text>`);
+ for (let i = 0; i <= 35; i++) o += `<path d="M${222 + i * M} 352 v${i % 5 ? 9 : 17}" stroke="#5b4c17"/>` + (i % 5 ? '' : `<text x="${222 + i * M}" y="386" text-anchor="middle" font-size="13" font-family=""Hanken Grotesk",system-ui,sans-serif" fill="#5b4c17">${i}</text>`);
  o += txt(612, 414, 'mm', 'text-anchor="end" style="font-size:12px"');
  // limits
  const lim = a ? 15 : 8;

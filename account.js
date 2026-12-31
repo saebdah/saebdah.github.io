@@ -13,9 +13,9 @@
  /* Pages for the instructor. Add new hidden pages here. */
  const ADMIN=[
   ['/voice-lab/#instructor','Instructor dashboard','Progress, assignments, students and PINs'],
-  ['/voice-lab/#production','Voice Production Lab','Hidden from students'],
-  ['/swallowing/lab/','Swallowing lab','Hidden from students'],
-  ['/swallowing/iddsi/','IDDSI testing simulator','Hidden from students'],
+  ['/voice-lab/#production','Voice Production Lab','Hidden from visitors'],
+  ['/swallowing/lab/','Swallowing lab','Hidden from visitors'],
+  ['/swallowing/iddsi/','IDDSI testing simulator','Hidden from visitors'],
   ['/spot/#organizer','SPOT organizer','Meeting replies and waitlist']];
  /* Pages open to signed-in students. */
  const STUDENT=[['/voice-lab/#home','Voice Listening Lab','Practice, assignments and your progress']];

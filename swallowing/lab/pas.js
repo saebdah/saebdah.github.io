@@ -65,7 +65,7 @@ function draw(){
  ui.range.value=t;ui.phase.textContent=t<1.3?'Before the swallow':t<2.5?'Swallow: white-out, nothing can be seen':t<4.7?'After the swallow':t<5.9?(c.cough?'Response: the patient coughs':'Response: no cough and no throat clear'):'End: '+(c.cough?'after the cough':'no response was seen')}
 function marks(){
  g.lineWidth=2;g.strokeStyle='#fff';g.setLineDash([6,4]);g.beginPath();GLOTTIS.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.stroke();g.setLineDash([]);
- g.font='600 15px Inter,system-ui,sans-serif';g.textAlign='center';
+ g.font='600 15px "Hanken Grotesk",system-ui,sans-serif';g.textAlign='center';
  for(const[s,x,y,X,Y]of[['Below the folds',298,198],['Vocal fold',160,205,216,232],['Vocal fold',446,205,384,240],['Vestibule (above the folds)',150,362,158,318],['Outside the airway',300,48]]){
   if(X){g.beginPath();g.moveTo(x,y+(Y>y?5:-14));g.lineTo(X,Y);g.stroke()}
   const w=g.measureText(s).width;g.fillStyle='rgba(8,20,40,.82)';g.fillRect(x-w/2-6,y-15,w+12,21);g.fillStyle='#fff';g.fillText(s,x,y)}}
