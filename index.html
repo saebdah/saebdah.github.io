@@ -15,151 +15,76 @@
 <meta property="og:image" content="https://saebdah.github.io/soud-ebdah.jpg">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Soud Ebdah","honorificSuffix":"PhD, SLP","jobTitle":"Assistant Professor of Speech-Language Pathology","url":"https://saebdah.github.io/","image":"https://saebdah.github.io/soud-ebdah.jpg","email":"mailto:saebdah@just.edu.jo","worksFor":{"@type":"CollegeOrUniversity","name":"Jordan University of Science and Technology"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Michigan State University"},{"@type":"CollegeOrUniversity","name":"The University of Jordan"},{"@type":"CollegeOrUniversity","name":"Jordan University of Science and Technology"}],"sameAs":["https://scholar.google.com/citations?user=Z9Smv1QAAAAJ","https://orcid.org/0000-0001-7460-987X","https://www.researchgate.net/profile/Soud-Ebdah-2","https://www.linkedin.com/in/soud-ebdah/"],"identifier":"https://orcid.org/0000-0001-7460-987X","knowsAbout":["Voice disorders","Dysphagia","Head and neck cancer rehabilitation","Speech-language pathology"]}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230B2A55'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='white'%3ESE%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CclipPath id='c'%3E%3Ccircle cx='12' cy='12' r='11'/%3E%3C/clipPath%3E%3Ccircle cx='12' cy='12' r='11' fill='%2379bdea'/%3E%3Ccircle cx='20.5' cy='20.5' r='11' fill='%23f4725f'/%3E%3Ccircle cx='20.5' cy='20.5' r='11' fill='%230b2a55' clip-path='url(%23c)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/theme.css?v=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#14202e,#e8edf3);--mut:light-dark(#566170,#a9b4c2);--line:light-dark(#e3e8ee,#26303b);--soft:light-dark(#f2f5f9,#18212b);--wine:light-dark(#0b3a75,#8fb8f0);--deep:#0b2a55;--red:light-dark(#c8102e,#ff6b7f);--green:light-dark(#18453b,#7fd1b1);--gsoft:light-dark(#edf5f1,#14241f);--spartan:#18453b}
-*:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#0b2a55;padding:10px 14px;border-radius:8px;z-index:9;font:600 14px Inter,sans-serif}.skip:focus{left:8px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
-nav,.btn,.tag,.aff{font-family:Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.1;margin:0 0 .4em}
-h2{font-size:clamp(28px,3.4vw,38px);color:var(--wine)}
-h3{font-size:20px}
-a{color:var(--wine)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-.mut{color:var(--mut)}
-section{padding:54px 0;border-top:1px solid var(--line)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* opening */
+#opening{display:none}
+.opening #opening{display:grid;place-items:center;position:fixed;inset:0;z-index:50;background:var(--bg);animation:gone 0s 6s forwards}@keyframes gone{to{visibility:hidden}}
+.opening{overflow:hidden}.opening .fig{z-index:51}
+#opening div{display:grid;justify-items:center;gap:clamp(14px,2.4vw,30px);opacity:0;transition:opacity .4s}#opening .go,#opening.go div{opacity:1}
+#opening b{display:flex;align-items:center;font-size:clamp(84px,23vw,330px);font-weight:700;line-height:.8;letter-spacing:-.03em}
+#opening i{width:.86em;aspect-ratio:1210/1400;margin-inline:.03em .05em}
+#opening span{font-size:clamp(16px,1.9vw,26px);font-weight:500;color:var(--mut)}
+.hero{position:relative}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(24px,3vw,40px)}
+.hero .fig{justify-self:end;width:min(100%,calc((100svh - 150px)*.864),570px);min-width:300px}
+.who{display:flex;align-items:center;gap:18px;margin-bottom:26px}.who img{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 12%}.who p{line-height:1.4;font-size:17px}.who b{font-weight:600}
+.hero h1{margin-bottom:20px}.hero .say{max-width:33em;margin-bottom:28px;font-size:clamp(19px,1.7vw,22px);line-height:1.5}
+.opened .hero .txt{animation:up .8s .35s both cubic-bezier(.2,.8,.2,1)}@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.prof{display:flex;flex-wrap:wrap;gap:0 22px}.prof a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}.hero .prof{margin-top:18px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:14px 40px}.hero .fig{grid-row:1;justify-self:center;width:min(78vw,300px);min-width:0}.who img{width:76px;height:76px}.who{margin-bottom:18px}.hero .fig button{min-height:44px;font-size:15px}}
+/* projects */
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.tile{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-radius:26px;overflow:hidden;color:#0b2a55}
+.tile>div{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,2.4vw,32px)}.tile h3{font-size:clamp(26px,2.3vw,32px);margin-bottom:12px}.tile p{font-size:16.5px;line-height:1.5}
+.tile .btn,.tile .soon{margin-top:auto}.tile .btn{color:inherit;border-color:currentColor}.tile .btn:hover{background:#0b2a55;border-color:#0b2a55;color:#fff}
+.tile>img{width:100%;height:100%;object-fit:cover}.tile>a{display:block;overflow:hidden}.tile>a img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.tile>a:hover img{transform:scale(1.04)}
+.t1,.t4{grid-column:span 7}.t2,.t3{grid-column:span 5}.t2,.t3{grid-template-columns:minmax(0,1fr)}
+.t1,.t2{background:var(--voice)}.t3{background:var(--swallow)}.t4{background:#0b2a55;color:#fff;box-shadow:0 0 0 1px light-dark(transparent,#33558a)}.t4 .btn:hover{background:#fff;border-color:#fff;color:#0b2a55}
+.t4>a{display:grid;place-items:center;padding:22px}.t4>a img{width:min(100%,300px);height:auto;aspect-ratio:1;border-radius:50%;background:#fff}
+.t2{grid-template-rows:230px 1fr}.t2>img{object-position:50% 12%}.t3{grid-template-rows:auto minmax(190px,1fr)}.t3>div{padding-bottom:14px}.t3>svg{display:block;width:100%;height:100%;min-height:190px}
+.more{margin:12px 0 18px}.more summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none}.more summary::-webkit-details-marker{display:none}.more[open] summary{text-decoration:none}.more ul{padding-left:20px;font-size:16.5px;line-height:1.45}.more li{margin-bottom:7px}
+@media(max-width:1000px){.t1,.t2,.t3,.t4{grid-column:1/-1}}
+@media(max-width:560px){.tile,.t2,.t3{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.tile>a,.t2>img{order:-1;height:180px}.t4>a{height:auto;padding:26px 0 0}.t4>a img{width:170px}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}.pub+.pub{margin-top:18px}.pub .j{color:var(--mut);font-size:16px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:26px}}
+#contact{background:var(--voice);color:#0b2a55}#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}#contact h2{margin-bottom:14px}#contact p{max-width:36em}#contact a{color:inherit}#contact .big{display:inline-block;margin:10px 0 6px;font-size:clamp(24px,3.4vw,42px);font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}#contact .prof{grid-column:1/-1}
+@media(max-width:820px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>try{if(!location.hash&&!sessionStorage.seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('opening');sessionStorage.seen=1}catch(e){}</script>
 </head>
 <body>
-<style>
-/* The way back, first on every page, and the short footer. Same block on every page of the site. */
-.way{background:#061b3a;color:#fff;font:600 14px/1.3 Inter,system-ui,sans-serif}
-.way .wrap{display:flex;align-items:center;gap:8px;min-height:52px}
-.way a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.way a:first-child{flex:none;margin-left:-14px}.way a:hover{background:rgba(255,255,255,.14)}.way a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-.way svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.site-foot{font:14px/1.6 Inter,system-ui,sans-serif}.site-foot p{margin:0}.site-foot b{font-weight:600}
-.site-foot .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}.site-foot .links a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
-</style>
-<a class="skip" href="#research">Skip to content</a>
-
-<style>
-nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;align-items:center;gap:6px;min-height:58px;overflow-x:auto}
-nav.top a.brand{font-family:Spectral,Georgia,serif;font-size:19px;font-weight:700;margin-right:auto;padding-left:0;flex:none}nav.top a.brand:hover{background:none}
-nav.top a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;padding:8px 10px;border-radius:8px;white-space:nowrap}
-nav.top a:hover{background:var(--soft)}
-@media(max-width:920px){nav.top a.opt{display:none}}
-@media(max-width:760px){nav.top a{padding:8px 7px;font-size:14px}}
-@media(max-width:430px){nav.top a.brand{display:none}nav.top .wrap{justify-content:space-between}nav.top a.brand+a{order:-2}nav.top a.sw{order:-1}}
-</style>
-<nav class="top"><div class="wrap"><a href="#top" class="brand">Soud Ebdah</a><a href="#top">Home</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a class="sw" href="swallowing/">Swallowing</a><a class="opt" href="#presentations">Presentations</a><a class="opt" href="#teaching">Teaching</a><a href="#contact">Contact</a></div></nav>
-
-<style>
-.hero{background:var(--deep);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:48px;align-items:center;padding-block:64px}
-.hero h1{font-size:clamp(25px,6.4vw,46px);letter-spacing:-.005em;white-space:nowrap;margin-bottom:.15em}
-.hero .role{margin:0 0 20px}.hero .role .r1{display:block;font:600 12.5px/1.5 Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#bcd3f2;margin-bottom:4px}@media(max-width:430px){.hero .role .r1{font-size:10.5px;letter-spacing:.05em}}.hero .role .r2{display:block;font-family:Spectral,Georgia,serif;font-style:italic;font-size:clamp(17px,1.7vw,20px);line-height:1.4;color:#e4ecf7}
-.hero p{color:#e4ecf7;max-width:650px;margin:0 0 14px;font-size:18.5px;line-height:1.62}
-.aff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 28px;font-size:14.5px;line-height:1.45;color:#d5e0ef;max-width:650px}
-.aff div{border-left:3px solid #e03a50;padding-left:14px}.aff div.msu{border-left-color:#5fae8b}
-.aff b{display:block;color:#fff;font-size:15px;margin-bottom:2px}.aff span{display:block}
-@media(max-width:560px){.aff{grid-template-columns:minmax(0,1fr)}}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;text-decoration:none;font-size:15px}
-.btn.p{background:#fff;color:var(--deep)}.prof{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-family:Inter,system-ui,sans-serif}.prof a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px 0 6px;border-radius:99px;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font-size:13.5px;font-weight:500}.prof a:hover{background:rgba(255,255,255,.1)}.prof i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#0b2a55;font:700 10.5px Inter,sans-serif;font-style:normal}#contact .prof i{color:#18453b}#contact .btn.p{color:var(--spartan)}.btn.s{border:1.5px solid rgba(255,255,255,.55);color:#fff}
-.portrait{justify-self:end;width:min(100%,330px)}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:40px}.portrait{justify-self:start;width:min(42%,170px);grid-row:1}}
-</style>
+<a class="skip" href="#projects">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap"><a class="brand" href="#top" aria-label="Soud Ebdah, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="mk"><circle class="a" cx="12" cy="12" r="10.5"/></clipPath></defs><circle class="a" cx="12" cy="12" r="10.5" fill="var(--swallow)"/><circle class="b" cx="20.5" cy="20.5" r="10.5" fill="var(--voice)"/><circle cx="20.5" cy="20.5" r="10.5" fill="var(--lens)" clip-path="url(#mk)"/></svg><span>Soud Ebdah</span></a><a href="#projects">Projects</a><a href="#research" class="wide">Research</a><a href="#publications" class="opt">Publications</a><a href="/swallowing/">Swallowing</a><a href="/spot/">SPOT</a><a href="#contact" class="opt">Contact</a></div></nav>
 <header class="hero" id="top"><div class="wrap">
- <div>
+ <div class="txt">
+  <div class="who"><img src="soud-ebdah.jpg" alt="Portrait of Dr. Soud Ebdah" width="104" height="104"><p><b>Assistant Professor, Speech-Language Pathology</b><br><span class="mut">Jordan University of Science and Technology</span></p></div>
   <h1>Soud Ebdah, PhD, SLP</h1>
-  <p class="role"><span class="r1">Assistant Professor · Speech-Language Pathology</span><span class="r2">Voice and swallowing rehabilitation in head and neck cancer</span></p>
-  <p>Dr. Ebdah is an Assistant Professor of speech-language pathology at Jordan University of Science and Technology. His work brings voice and swallowing rehabilitation together, with a focus on people living with radiation-associated dysphagia and dysphonia after head and neck cancer.</p>
-  <p>He completed his PhD at Michigan State University in the Lip-Tongue-Larynx (LiTL) Lab, where he developed Swallowing-Vocal Function Exercises (S-VFE), an integrative therapy that treats both problems together. Before that, he founded and led Amwaj Rehabilitation Center in Sharjah, UAE, for ten years.</p>
-  <div class="aff"><div><b>Jordan University of Science and Technology</b><span>Department of Rehabilitation Sciences</span><span>Faculty of Applied Medical Sciences</span><span>Irbid, Jordan</span></div><div class="msu"><b>Michigan State University</b><span>Department of Communicative Sciences and Disorders</span><span>East Lansing, Michigan, USA</span></div></div>
-  <div class="btns"><a class="btn p" href="mailto:saebdah@just.edu.jo">saebdah@just.edu.jo</a><a class="btn s" href="#projects">Current projects</a></div>
-  <div class="prof"><a href="https://scholar.google.com/citations?user=Z9Smv1QAAAAJ" rel="me noopener" target="_blank"><i aria-hidden="true">GS</i>Google Scholar</a><a href="https://orcid.org/0000-0001-7460-987X" rel="me noopener" target="_blank"><i aria-hidden="true">iD</i>ORCID</a><a href="https://www.researchgate.net/profile/Soud-Ebdah-2" rel="me noopener" target="_blank"><i aria-hidden="true">RG</i>ResearchGate</a><a href="https://www.linkedin.com/in/soud-ebdah/" rel="me noopener" target="_blank"><i aria-hidden="true">in</i>LinkedIn</a></div>
+  <p class="say">Voice and swallowing share anatomy, physiology and, often, the same patients. Dr. Ebdah studies how to assess and treat them together, with a focus on head and neck cancer.</p>
+  <div class="btns"><a class="btn p" href="#projects">See the projects</a><a class="btn" href="#about">About Dr. Ebdah</a></div>
+  <div class="prof"><a href="https://scholar.google.com/citations?user=Z9Smv1QAAAAJ" rel="me noopener" target="_blank">Google Scholar</a><a href="https://orcid.org/0000-0001-7460-987X" rel="me noopener" target="_blank">ORCID</a><a href="https://www.researchgate.net/profile/Soud-Ebdah-2" rel="me noopener" target="_blank">ResearchGate</a><a href="https://www.linkedin.com/in/soud-ebdah/" rel="me noopener" target="_blank">LinkedIn</a></div>
  </div>
- <div class="portrait"><img src="soud-ebdah.jpg" alt="Portrait of Dr. Soud Ebdah" width="540" height="720"></div>
-</div></header>
-
-<style>
-.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
-.focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.focus div{background:var(--gsoft);border-radius:14px;padding:16px 18px}
-.focus b{display:block;font-family:Spectral,Georgia,serif;font-size:18px;color:var(--green);margin-bottom:2px}
-.focus span{font-size:15px;color:var(--mut)}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.focus{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="research"><div class="wrap two">
- <div><h2>Research</h2><p class="mut">Voice and swallowing share anatomy, physiology and, often, the same patients. Dr. Ebdah studies how to assess and treat them together, using sEMG, acoustic, aerodynamic, perceptual and patient-reported measures.</p></div>
- <div class="focus">
-  <div><b>Head and neck cancer</b><span>Radiation-associated dysphagia and dysphonia</span></div>
-  <div><b>Cross-system therapy</b><span>Swallowing-Vocal Function Exercises (S-VFE) and integrative aerodigestive rehabilitation</span></div>
-  <div><b>Semi-occluded vocal tract exercises</b><span>Uvular trills as a novel SOVTE: feasibility, immediate and short-term effects</span></div>
-  <div><b>Dysphagia practice</b><span>Adoption and clinical implementation of neuromuscular electrical stimulation (NMES)</span></div>
+ <div class="fig" data-fig></div>
+</div>
+<div id="opening" aria-hidden="true"><div><b>SP<i></i>T</b><span>Swallowing and Phonation Overlap</span></div></div>
+<script src="/overlap.js?v=1"></script>
+</header>
+<main>
+<section id="projects" class="band" style="padding-top:clamp(28px,3vw,44px)"><div class="wrap">
+ <div class="sechead"><h2>Projects</h2><p class="mut">Current work in teaching and student research.</p></div>
+ <div class="tiles">
+  <article class="tile t1"><div><h3>Voice Listening Lab</h3><p>A web app for training auditory-perceptual voice evaluation. Students rate real voices from the Perceptual Voice Qualities Database on CAPE-V and GRBAS, then see where their judgment sits among expert clinicians.</p><details class="more"><summary>What is inside</summary><ul><li>Comparison with every expert rating, plus a spectrogram of each voice</li><li>Personal bias profile and hidden re-rating to build consistency</li><li>Assignments with deadlines and an instructor dashboard</li><li>Students record and analyse their own voice</li></ul></details><a class="btn" href="/voice-lab/">Open the lab</a></div><a href="/voice-lab/" tabindex="-1" aria-hidden="true"><img src="voice-lab.jpg" alt="" width="1280" height="760" loading="lazy"></a></article>
+  <article class="tile t2" id="voice-production-lab"><img src="voice-production-lab.jpg" alt="Three-dimensional computer model of the larynx with its cartilages, muscles and nerves" width="1200" height="675" loading="lazy"><div><h3>Voice Production Lab</h3><p>An interactive lab on how the voice is made and how it is examined. Students follow the breath from the lungs to the vocal folds to the lips, then learn what each voice test shows.</p><details class="more"><summary>What is inside</summary><ul><li>A 3D larynx with muscles and nerves to move and test</li><li>Power, source and filter, with sound that changes as you adjust them</li><li>Endoscopy and stroboscopy, step by step</li><li>Acoustics, aerodynamics, EGG and EMG</li><li>Practice patients: find the problem</li></ul></details><p class="soon">Coming soon</p></div></article>
+  <article class="tile t3"><div><h3>Swallowing</h3><p>Learning resources on swallowing for students: files to download and videos to watch. New material will be added over time.</p><p class="soon" style="margin-block:18px">Under construction</p><a class="btn" href="/swallowing/">Visit Swallowing</a></div><svg viewBox="150 430 830 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#fA" stroke="#0b2a55"/><ellipse cx="640" cy="531" rx="50" ry="24" transform="rotate(8 640 531)" fill="#fff" stroke="#0b2a55" stroke-width="7"/></svg></article>
+  <article class="tile t4"><div><h3>SPOT: Swallowing and Phonation Overlap Team</h3><p>Dr. Ebdah's student research team at Jordan University of Science and Technology, exploring the connections between voice and swallowing. In its first semester SPOT reached its full initial capacity of 25 student research assistants.</p><details class="more"><summary>What is inside</summary><ul><li>First team meeting: 4–6 January 2027 (students reply by 31 December 2026)</li><li>Semester agenda, ongoing projects and members</li><li>Waitlist for students who want to join</li></ul></details><a class="btn" href="/spot/">Visit SPOT</a></div><a href="/spot/" tabindex="-1" aria-hidden="true"><img src="spot/spot-logo.jpg" alt="" width="640" height="640" loading="lazy"></a></article>
  </div>
 </div></section>
-
-<style>
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
-.pcard{display:flex;flex-direction:column;background:var(--soft);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.pimg{display:block;aspect-ratio:16/9;background:var(--deep);overflow:hidden}
-.pimg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.pimg.logo{display:grid;place-items:center;background:linear-gradient(135deg,#0b2a55,#123a6e)}
-.pimg.logo img{width:auto;height:auto;max-width:48%;max-height:86%;object-fit:contain;border-radius:50%;background:#fff;padding:6px}
-.pbody{display:flex;flex-direction:column;flex:1;padding:22px 24px 26px}
-.pbody h3{font-size:24px}
-.pbody ul{padding-left:20px;margin:4px 0 18px}.pbody li{margin:4px 0}
-.pbody .btn{margin-top:auto;align-self:flex-start}
-.tag{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--wine);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 11px;margin-bottom:10px}
-.tag.t2{color:var(--red)}
-.cheer{font-weight:600;color:var(--red);margin:0 0 16px}
-.btn.w{background:var(--wine);color:light-dark(#fff,#0b1a2e)}
-.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin-top:26px;padding:0;list-style:none}
-.plist li{border-top:1px solid var(--line);padding:10px 0}
-.pimg.model{position:relative}.pimg.model span{position:absolute;left:12px;bottom:10px;padding:2px 9px;border-radius:99px;background:rgba(6,27,58,.78);color:#fff;font:500 12px/1.5 Inter,system-ui,sans-serif}
-.soon{display:inline-flex;align-items:center;align-self:flex-start;min-height:46px;margin:auto 0 0;padding:0 20px;border:1.5px dashed var(--mut);border-radius:99px;color:var(--mut);font:600 15px Inter,system-ui,sans-serif}
-@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.plist{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="projects"><div class="wrap">
- <h2>Projects</h2>
- <p class="mut" style="max-width:760px;margin-top:0">Current work in teaching and student research.</p>
- <div class="pgrid">
-  <article class="pcard">
-   <a class="pimg" href="https://saebdah.github.io/voice-lab/" tabindex="-1" aria-hidden="true"><img src="voice-lab.jpg" alt="" width="1280" height="760" loading="lazy"></a>
-   <div class="pbody"><span class="tag">Teaching tool</span><h3>Voice Listening Lab</h3>
-    <p>A web app for training auditory-perceptual voice evaluation. Students rate real voices from the Perceptual Voice Qualities Database on CAPE-V and GRBAS, then see where their judgment sits among expert clinicians.</p>
-    <ul><li>Comparison with every expert rating, plus a spectrogram of each voice</li><li>Personal bias profile and hidden re-rating to build consistency</li><li>Assignments with deadlines and an instructor dashboard</li><li>Students record and analyse their own voice</li></ul>
-    <a class="btn w" href="https://saebdah.github.io/voice-lab/">Open Voice Listening Lab</a></div>
-  </article>
-  <article class="pcard" id="voice-production-lab">
-   <div class="pimg model"><img src="voice-production-lab.jpg" alt="Three-dimensional computer model of the larynx with its cartilages, muscles and nerves" width="1200" height="675" loading="lazy"><span>3D computer model</span></div>
-   <div class="pbody"><span class="tag">Teaching tool</span><h3>Voice Production Lab</h3>
-    <p>An interactive lab on how the voice is made and how it is examined. Students follow the breath from the lungs to the vocal folds to the lips, then learn what each voice test shows.</p>
-    <ul><li>A 3D larynx with muscles and nerves to move and test</li><li>Power, source and filter, with sound that changes as you adjust them</li><li>Endoscopy and stroboscopy, step by step</li><li>Acoustics, aerodynamics, EGG and EMG</li><li>Practice patients: find the problem</li></ul>
-    <p class="soon">Coming soon</p></div>
-  </article>
-  <article class="pcard">
-   <a class="pimg logo" href="spot/" tabindex="-1" aria-hidden="true"><img src="spot/spot-logo.jpg" alt="" width="640" height="640" loading="lazy"></a>
-   <div class="pbody"><span class="tag t2">Research team</span><h3>SPOT · Swallowing and Phonation Overlap Team</h3>
-    <p>Dr. Ebdah's student research team at Jordan University of Science and Technology, exploring the connections between voice and swallowing. In its first semester SPOT reached its full initial capacity of 25 student research assistants.</p>
-    <ul><li>First team meeting: 4–6 January 2027 (students reply by 31 December 2026)</li><li>Semester agenda, ongoing projects and members</li><li>Waitlist for students who want to join</li></ul>
-    <p class="cheer">Go SPOT! · Connect the dots!</p>
-    <a class="btn w" href="spot/">Visit SPOT</a></div>
-  </article>
- </div>
- <h3 style="margin-top:34px">Research projects</h3>
- <ul class="plist">
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="sechead"><h2>Profile</h2><button type="button" class="open-all">Open all</button></div>
+<details class="fold" id="about"><summary><h3>About</h3><span>Assistant Professor at JUST, PhD from Michigan State University</span><i aria-hidden="true"></i></summary><div class="in"><p style="margin-bottom:14px">Dr. Ebdah is an Assistant Professor of speech-language pathology at Jordan University of Science and Technology. His work brings voice and swallowing rehabilitation together, with a focus on people living with radiation-associated dysphagia and dysphonia after head and neck cancer.</p><p>He completed his PhD at Michigan State University in the Lip-Tongue-Larynx (LiTL) Lab, where he developed Swallowing-Vocal Function Exercises (S-VFE), an integrative therapy that treats both problems together. Before that, he founded and led Amwaj Rehabilitation Center in Sharjah, UAE, for ten years.</p><div class="two" style="margin-top:24px"><p class="small"><b>Jordan University of Science and Technology</b><br>Department of Rehabilitation Sciences<br>Faculty of Applied Medical Sciences<br>Irbid, Jordan</p><p class="small"><b>Michigan State University</b><br>Department of Communicative Sciences and Disorders<br>East Lansing, Michigan, USA</p></div></div></details>
+<details class="fold" id="research"><summary><h3>Research</h3><span>Head and neck cancer, cross-system therapy, and nine current projects</span><i aria-hidden="true"></i></summary><div class="in"><p style="margin-bottom:22px">Dr. Ebdah studies how to assess and treat voice and swallowing together, using sEMG, acoustic, aerodynamic, perceptual and patient-reported measures.</p><div class="two"><div><h4 class="sub">Focus areas</h4><ul class="list"><li><b>Head and neck cancer</b><span>Radiation-associated dysphagia and dysphonia</span></li><li><b>Cross-system therapy</b><span>Swallowing-Vocal Function Exercises (S-VFE) and integrative aerodigestive rehabilitation</span></li><li><b>Semi-occluded vocal tract exercises</b><span>Uvular trills as a novel SOVTE: feasibility, immediate and short-term effects</span></li><li><b>Dysphagia practice</b><span>Adoption and clinical implementation of neuromuscular electrical stimulation (NMES)</span></li></ul></div><div><h4 class="sub">Research projects</h4><ul class="list">
   <li>Swallowing-Vocal Function Exercises (S-VFE) for concurrent radiation-associated dysphagia and dysphonia</li>
   <li>Uvular trills as a novel SOVT exercise: feasibility, immediate effects and short-term practice outcomes</li>
   <li>Adoption and perceived barriers of NMES in dysphagia treatment</li>
@@ -169,62 +94,29 @@ nav.top a:hover{background:var(--soft)}
   <li>Voice quality and acoustic features of hearing-impaired children</li>
   <li>Normal nasalance scores among Arabic-speaking young adults</li>
   <li>Effects of straw drinking on anterior lingua-palatal pressure</li>
- </ul>
-</div></section>
-
-<style>
-.pub{border-left:3px solid var(--wine);padding:4px 0 4px 18px;margin:0 0 18px;max-width:900px}
-.pub p{margin:0}.pub .j{color:var(--mut);font-size:15px}
-.pres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
-.pres ul{list-style:none;padding:0;margin:0}
-.pres li{border-top:1px solid var(--line);padding:10px 0;font-size:15.5px}
-.pres li i{color:var(--mut);font-style:normal;font-size:14px;display:block}
-.aw{color:var(--red);font-weight:600}
-@media(max-width:820px){.pres{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="publications"><div class="wrap">
- <h2>Publications</h2>
- <div class="pub"><p><b>Ebdah, S.</b>, &amp; Searl, J. (2024). Neuromuscular electrical stimulation for dysphagia treatment: Adoption, perceived barriers, and clinical practices.</p><p class="j"><i>American Journal of Speech-Language Pathology, 33</i>(6), 2839–2854. <a href="https://doi.org/10.1044/2024_AJSLP-24-00175">doi:10.1044/2024_AJSLP-24-00175</a></p></div>
- <div class="pub"><p>Castillo-Allendes, A., Searl, J., Vergara, J., Ballentine, N., <b>Ebdah, S.</b>, Rameau, A., &amp; Hunter, E. J. (2025). Voice meets swallowing: A scoping review of therapeutic connections.</p><p class="j"><i>American Journal of Speech-Language Pathology, 34</i>(2), 877–907. <a href="https://doi.org/10.1044/2024_AJSLP-24-00194">doi:10.1044/2024_AJSLP-24-00194</a></p></div>
-</div></section>
-
-<section id="presentations"><div class="wrap">
- <h2>Presentations</h2>
- <div class="pres">
-  <div><h3>Conference presentations</h3><ul>
-   <li>S-VFE development and validation <i>Oral presentation · Dysphagia Research Society Annual Meeting, Aurora, CO · 2026</i></li>
-   <li>Voice rehabilitation following laryngeal cancer radiotherapy <i>Poster · ASHA Convention, Washington, DC · 2025 · <span class="aw">Meritorious Poster Designation</span></i></li>
-   <li>Uvular trills as a novel semi-occluded vocal tract exercise: A feasibility study <i>Poster · ASHA Convention, Washington, DC · 2025</i></li>
-   <li>Immediate and short-term effects of uvular trill practice <i>Poster · ASHA Convention, Washington, DC · 2025</i></li>
-   <li>VR curriculum development for tracheostomy and laryngectomy <i>Oral presentation, LiTL Lab team · ASHA Convention · 2024</i></li>
-   <li>NMES in dysphagia treatment <i>Poster · ASHA Convention, Boston, MA · 2024</i></li>
-   <li>Wellbeing of people with a total laryngectomy and consideration of differences between males and females <i>Poster, with Wallace, Genoa-Obradovich, Ensar &amp; Searl · ASHA Convention, Boston, MA · 2023 · <span class="aw">Meritorious Poster Award</span></i></li>
-   <li>Time spent tracking the bolus during modified barium swallow study review: Insights from eye-tracking data <i>Poster, Ensar, Ebdah, Genoa-Obradovich &amp; Searl · ASHA Convention, Boston, MA · 2023</i></li>
-   <li>Impact of drinking from straws with varied diameters on anterior lingual pressures in healthy adults <i>Poster, with Sammour &amp; Natour · Jordan University of Science and Technology · 2022</i></li>
-   <li>Acoustic features of hearing-impaired children <i>Poster, with Sammour, Ammori, Saleh &amp; Natour · University of Jordan Scientific Day · 2018 · <span class="aw">Winner Poster Award</span></i></li>
-  </ul></div>
-  <div><h3>Invited talks</h3><ul>
-   <li>Respiratory-swallow training and preliminary S-VFE findings <i>HNC support group “Tenacious Warriors”, University of Michigan Health – Sparrow Hospital · 2026</i></li>
-   <li>Cluttering disorder and management approaches <i>University of Jordan · 2023</i></li>
-   <li>Voice disorders: introduction, evaluation, treatment and clinical cases <i>Guest lectures, CSD 203, Michigan State University · 2019</i></li>
-   <li>Transdisciplinary dysphagia management involving SLPs and occupational therapists <i>University of Jordan · 2019</i></li>
-   <li>Public awareness of communication disorders <i>Sharjah International Book Fair · 2017</i></li>
-   <li>Telepractice, behaviour modification and stuttering <i>Annual Amwaj Symposium, Sharjah · 2014–2021</i></li>
-   <li>Aural rehabilitation for children with cochlear implants: the auditory-verbal therapy program <i>Sharjah First Hearing &amp; Speech Forum · 2010</i></li>
-  </ul></div>
- </div>
-</div></section>
-
-<style>
-.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
-.tl{list-style:none;padding:0;margin:0}
-.tl li{border-top:1px solid var(--line);padding:11px 0}
-.tsub{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--red);margin:18px 0 6px}.tsub.msu{color:var(--green)}.tsub+.tl li:first-child{border-top:0}.tl b{display:block}.tl span{color:var(--mut);font-size:14.5px}
-@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="teaching"><div class="wrap cols3">
- <div><h2>Teaching</h2>
-  <h3 class="tsub">Jordan University of Science and Technology</h3><ul class="tl">
+ </ul></div></div></div></details>
+<details class="fold" id="publications"><summary><h3>Publications</h3><span>NMES in dysphagia practice, and where voice meets swallowing</span><i aria-hidden="true"></i></summary><div class="in"><div class="pub"><p><b>Ebdah, S.</b>, &amp; Searl, J. (2024). Neuromuscular electrical stimulation for dysphagia treatment: Adoption, perceived barriers, and clinical practices.</p><p class="j"><i>American Journal of Speech-Language Pathology, 33</i>(6), 2839–2854. <a href="https://doi.org/10.1044/2024_AJSLP-24-00175">doi:10.1044/2024_AJSLP-24-00175</a></p></div><div class="pub"><p>Castillo-Allendes, A., Searl, J., Vergara, J., Ballentine, N., <b>Ebdah, S.</b>, Rameau, A., &amp; Hunter, E. J. (2025). Voice meets swallowing: A scoping review of therapeutic connections.</p><p class="j"><i>American Journal of Speech-Language Pathology, 34</i>(2), 877–907. <a href="https://doi.org/10.1044/2024_AJSLP-24-00194">doi:10.1044/2024_AJSLP-24-00194</a></p></div></div></details>
+<details class="fold" id="presentations"><summary><h3>Presentations</h3><span>Ten conference presentations and seven invited talks</span><i aria-hidden="true"></i></summary><div class="in"><div class="two"><div><h4 class="sub">Conference presentations</h4><ul class="list">
+   <li><b>S-VFE development and validation</b><span>Oral presentation · Dysphagia Research Society Annual Meeting, Aurora, CO · 2026</span></li>
+   <li><b>Voice rehabilitation following laryngeal cancer radiotherapy</b><span>Poster · ASHA Convention, Washington, DC · 2025 · <span class="prize" style="display:inline">Meritorious Poster Designation</span></span></li>
+   <li><b>Uvular trills as a novel semi-occluded vocal tract exercise: A feasibility study</b><span>Poster · ASHA Convention, Washington, DC · 2025</span></li>
+   <li><b>Immediate and short-term effects of uvular trill practice</b><span>Poster · ASHA Convention, Washington, DC · 2025</span></li>
+   <li><b>VR curriculum development for tracheostomy and laryngectomy</b><span>Oral presentation, LiTL Lab team · ASHA Convention · 2024</span></li>
+   <li><b>NMES in dysphagia treatment</b><span>Poster · ASHA Convention, Boston, MA · 2024</span></li>
+   <li><b>Wellbeing of people with a total laryngectomy and consideration of differences between males and females</b><span>Poster, with Wallace, Genoa-Obradovich, Ensar &amp; Searl · ASHA Convention, Boston, MA · 2023 · <span class="prize" style="display:inline">Meritorious Poster Award</span></span></li>
+   <li><b>Time spent tracking the bolus during modified barium swallow study review: Insights from eye-tracking data</b><span>Poster, Ensar, Ebdah, Genoa-Obradovich &amp; Searl · ASHA Convention, Boston, MA · 2023</span></li>
+   <li><b>Impact of drinking from straws with varied diameters on anterior lingual pressures in healthy adults</b><span>Poster, with Sammour &amp; Natour · Jordan University of Science and Technology · 2022</span></li>
+   <li><b>Acoustic features of hearing-impaired children</b><span>Poster, with Sammour, Ammori, Saleh &amp; Natour · University of Jordan Scientific Day · 2018 · <span class="prize" style="display:inline">Winner Poster Award</span></span></li>
+  </ul></div><div><h4 class="sub">Invited talks</h4><ul class="list">
+   <li><b>Respiratory-swallow training and preliminary S-VFE findings</b><span>HNC support group “Tenacious Warriors”, University of Michigan Health – Sparrow Hospital · 2026</span></li>
+   <li><b>Cluttering disorder and management approaches</b><span>University of Jordan · 2023</span></li>
+   <li><b>Voice disorders: introduction, evaluation, treatment and clinical cases</b><span>Guest lectures, CSD 203, Michigan State University · 2019</span></li>
+   <li><b>Transdisciplinary dysphagia management involving SLPs and occupational therapists</b><span>University of Jordan · 2019</span></li>
+   <li><b>Public awareness of communication disorders</b><span>Sharjah International Book Fair · 2017</span></li>
+   <li><b>Telepractice, behaviour modification and stuttering</b><span>Annual Amwaj Symposium, Sharjah · 2014–2021</span></li>
+   <li><b>Aural rehabilitation for children with cochlear implants: the auditory-verbal therapy program</b><span>Sharjah First Hearing &amp; Speech Forum · 2010</span></li>
+  </ul></div></div></div></details>
+<details class="fold" id="teaching"><summary><h3>Teaching</h3><span>Voice, swallowing, neurogenic language disorders and clinical practicum</span><i aria-hidden="true"></i></summary><div class="in"><div class="two"><div><h4 class="sub">Jordan University of Science and Technology</h4><ul class="list">
   <li><b>Swallowing Disorders (AS332)</b><span>Lecture course</span></li>
   <li><b>Swallowing Disorders: Practical (AS334)</b><span>Hands-on lab course</span></li>
   <li><b>Voice Disorders (AS435)</b><span>Lecture course</span></li>
@@ -232,62 +124,28 @@ nav.top a:hover{background:var(--soft)}
   <li><b>Clinical Practicum: Speech I (AS371)</b><span>Supervised clinical training, hospital-based</span></li>
   <li><b>Clinical Practicum: Speech IV (AS472)</b><span>Supervised clinical training</span></li>
   <li><b>Clinical Practicum: Speech III (AS471)</b><span>Supervised clinical training (previously taught)</span></li>
- </ul>
-  <h3 class="tsub msu">Michigan State University</h3><ul class="tl">
+ </ul></div><div><h4 class="sub">Michigan State University</h4><ul class="list">
   <li><b>CSD 213: Anatomy &amp; Physiology of Hearing and Speech Mechanism</b><span>Instructor of record, 2023–2024</span></li>
   <li><b>Research mentoring</b><span>Undergraduate research assistants, LiTL Lab</span></li>
- </ul></div>
- <div><h2>Education</h2><ul class="tl">
+ </ul></div></div></div></details>
+<details class="fold" id="education"><summary><h3>Education and experience</h3><span>PhD 2026, ten years leading Amwaj Rehabilitation Center</span><i aria-hidden="true"></i></summary><div class="in"><div class="two"><div><h4 class="sub">Education</h4><ul class="list">
   <li><b>PhD, Communicative Sciences and Disorders</b><span>Michigan State University, 2026 · Advisor: Dr. Jeff Searl · Dissertation: Swallowing-Vocal Function Exercises, an integrative cross-system therapy for concurrent dysphagia and dysphonia in head and neck cancer</span></li>
   <li><b>MSc, Speech-Language Pathology</b><span>The University of Jordan, 2020</span></li>
   <li><b>BSc, Audiology and Speech Pathology</b><span>Jordan University of Science and Technology, 2009</span></li>
- </ul></div>
- <div><h2>Experience</h2><ul class="tl">
+ </ul></div><div><h4 class="sub">Experience</h4><ul class="list">
   <li><b>Assistant Professor</b><span>Jordan University of Science and Technology · 2026–present</span></li>
   <li><b>Research Assistant, LiTL Lab</b><span>Michigan State University · 2022–2026</span></li>
   <li><b>Research &amp; Teaching Assistant</b><span>Jordan University of Science and Technology · 2021–2022</span></li>
   <li><b>Founder, General Manager and SLP</b><span>Amwaj Rehabilitation Center, Sharjah, UAE · 2011–2021</span></li>
- </ul></div>
+ </ul></div></div></div></details>
+<details class="fold" id="awards"><summary><h3>Awards and honours</h3><span>Strosacker Fellowship, ASHA Meritorious Posters and honor societies</span><i aria-hidden="true"></i></summary><div class="in"><ul class="list"><li><b>Strosacker Fellowship Award</b><span>Michigan State University · 2024</span></li><li><b>Meritorious Poster Designation</b><span>ASHA Convention · 2025</span></li><li><b>Meritorious Poster Award</b><span>ASHA Convention · 2023</span></li><li><b>Merit-based PhD scholarship</b><span>Voice and swallowing disorders · Jordan University of Science and Technology · 2021</span></li><li><b>Winner Poster Award</b><span>University of Jordan Scientific Day · 2018</span></li><li><b>Honor societies</b><span>Phi Kappa Phi (2025) · Sigma Xi, The Scientific Research Honor Society (2026)</span></li></ul></div></details>
 </div></section>
-
-<style>
-.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.awards div{background:var(--soft);border-radius:14px;padding:16px 18px}
-.awards b{display:block;font-family:Spectral,Georgia,serif;font-size:17px;color:var(--wine)}.awards b::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin:0 8px 2px 0}
-.awards span{font-size:14.5px;color:var(--mut)}
-@media(max-width:900px){.awards{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="awards"><div class="wrap">
- <h2>Awards and honours</h2>
- <div class="awards">
-  <div><b>Strosacker Fellowship Award</b><span>Michigan State University · 2024</span></div>
-  <div><b>Meritorious Poster Designation</b><span>ASHA Convention · 2025</span></div>
-  <div><b>Meritorious Poster Award</b><span>ASHA Convention · 2023</span></div>
-  <div><b>Merit-based PhD scholarship</b><span>Voice and swallowing disorders · Jordan University of Science and Technology · 2021</span></div>
-  <div><b>Winner Poster Award</b><span>University of Jordan Scientific Day · 2018</span></div>
-  <div><b>Honor societies</b><span>Phi Kappa Phi (2025) · Sigma Xi, The Scientific Research Honor Society (2026)</span></div>
- </div>
+<section id="contact" class="band"><div class="wrap">
+ <div><h2>Contact</h2><p>For research collaboration, teaching, or questions about Voice Listening Lab:</p><a class="big" href="mailto:saebdah@just.edu.jo">saebdah@just.edu.jo</a></div>
+ <p class="small">Department of Rehabilitation Sciences<br>Faculty of Applied Medical Sciences<br>Jordan University of Science and Technology<br>Irbid, Jordan</p>
 </div></section>
-
-<style>
-#contact{background:var(--spartan);color:#fff;border:0}
-#contact h2{color:#fff}
-#contact p{color:#dcebe4;max-width:680px}
-#contact p a{color:#fff}
-footer{background:var(--spartan);color:#b9d3c7;font-size:13.5px;padding:0 0 30px}
-</style>
-<section id="contact"><div class="wrap">
- <h2>Contact</h2>
- <p>For research collaboration, teaching, or questions about Voice Listening Lab:</p>
- <div class="btns"><a class="btn p" href="mailto:saebdah@just.edu.jo">saebdah@just.edu.jo</a></div>
- <div class="prof"><a href="https://scholar.google.com/citations?user=Z9Smv1QAAAAJ" rel="me noopener" target="_blank"><i aria-hidden="true">GS</i>Google Scholar</a><a href="https://orcid.org/0000-0001-7460-987X" rel="me noopener" target="_blank"><i aria-hidden="true">iD</i>ORCID</a><a href="https://www.researchgate.net/profile/Soud-Ebdah-2" rel="me noopener" target="_blank"><i aria-hidden="true">RG</i>ResearchGate</a><a href="https://www.linkedin.com/in/soud-ebdah/" rel="me noopener" target="_blank"><i aria-hidden="true">in</i>LinkedIn</a></div>
- <p style="margin-top:18px">Department of Rehabilitation Sciences, Faculty of Applied Medical Sciences, Jordan University of Science and Technology, Irbid, Jordan</p>
-</div></section>
-<footer class="site-foot"><div class="wrap"><p><b>Developed by Dr. Soud Ebdah, SLP</b> · Jordan University of Science and Technology</p><p>Copyright © 2026 Soud Ebdah</p><div class="links"><a href="#top">Home</a><a href="spot/">SPOT</a><a href="/voice-lab/">Voice Listening Lab</a><a href="/credits/">Credits &amp; references</a><a href="mailto:saebdah@just.edu.jo">Contact</a></div></div></footer>
-<a href="#top" id="totop" aria-label="Back to top">↑</a>
-<style>#totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-decoration:none;font:600 20px Inter,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}#totop.on{opacity:1;pointer-events:auto}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
-<script>{const b=document.getElementById('totop');addEventListener('scroll',()=>b.classList.toggle('on',scrollY>600),{passive:true})}</script>
-
-<script src="/account.js?v=1" defer></script>
+</main>
+<footer><div class="wrap"><p><b>Developed by Dr. Soud Ebdah, SLP</b> · Jordan University of Science and Technology</p><p>Copyright © 2026 Soud Ebdah</p><p>Side view traced from an illustration by <a href="https://commons.wikimedia.org/wiki/File:Head_lateral_mouth_anatomy.jpg">Patrick J. Lynch</a>, CC BY 2.5. Vocal folds, epiglottis and soft palate added.</p><div class="links"><a href="/">Home</a><a href="/swallowing/">Swallowing</a><a href="/spot/">SPOT</a><a href="/voice-lab/">Voice Listening Lab</a><a href="/credits/">Credits &amp; references</a></div></div></footer><script src="/folds.js?v=1"></script>
+<script src="/account.js?v=2" defer></script>
 </body>
 </html>

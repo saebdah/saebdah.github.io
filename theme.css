@@ -1,0 +1,73 @@
+/* One theme for every page of saebdah.github.io.
+   The idea: voice is coral, swallowing is blue, and where the two overlap is navy.
+   A page sets its own field with class voice, swallow or both on <header class="field">. */
+:root{color-scheme:light dark;
+--navy:#0b2a55;--voice:#f4725f;--swallow:#79bdea;
+--bg:light-dark(#fff,#071a36);--ink:light-dark(#0b2a55,#f1f6fc);--mut:light-dark(#4d5f7a,#adc0da);--line:light-dark(#d3deea,#24406a);--soft:light-dark(#eef5fb,#0f294f);
+--lens:light-dark(#0b2a55,#fff);--onlens:light-dark(#fff,#0b2a55);--link:light-dark(#0b4a94,#9ccff2);--hot:light-dark(#b8301c,#ff9c8c);
+--wine:var(--link);--red:var(--hot);--deep:var(--navy)}
+:root{--font:"Hanken Grotesk"}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,68px)}h2{font-size:clamp(30px,3.5vw,44px)}h3{font-size:24px;letter-spacing:-.012em}
+a{color:var(--link);text-underline-offset:3px}img{max-width:100%}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+.mut{color:var(--mut)}.small{font-size:15px}.hide{display:none!important}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;padding:10px 16px;border-radius:99px;background:#fff;color:var(--navy)}.skip:focus{left:8px}
+.band{padding-block:clamp(48px,6vw,84px)}
+
+/* bar */
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:4px;min-height:66px;overflow-x:auto;scrollbar-width:none}
+nav.top a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:99px;color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}
+nav.top a:hover{background:var(--soft)}nav.top a[aria-current]{background:var(--soft)}
+nav.top .brand{gap:11px;margin-right:auto;padding:0 10px 0 0;font-size:18px;font-weight:600;letter-spacing:-.01em}nav.top .brand:hover{background:none}
+.mark{flex:none;width:32px;height:32px}
+.mark circle{transition:transform .45s cubic-bezier(.2,.8,.2,1)}.brand:hover .mark .a{transform:translate(1.5px,1.5px)}.brand:hover .mark .b{transform:translate(-1.5px,-1.5px)}
+@media(max-width:900px){nav.top .opt{display:none}}
+@media(max-width:560px){nav.top .wide{display:none}nav.top a{padding:0 9px;font-size:15px}nav.top .brand span{display:none}nav.top .wrap{min-height:58px}}
+
+/* buttons */
+.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font:600 16px "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--soft)}.btn.p{background:var(--ink);color:var(--bg)}.btn.p:hover{background:var(--link);border-color:var(--link)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.soon{display:inline-flex;align-items:center;gap:9px;min-height:36px;font-weight:600;font-size:16px}.soon::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+
+/* sections that open */
+.open-all{min-height:44px;padding:0;border:0;background:none;color:var(--link);font:600 16px "Hanken Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.fold{border-top:1px solid var(--line)}.fold:last-of-type{border-bottom:1px solid var(--line)}
+.fold>summary{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 40px;gap:4px 28px;align-items:center;padding:19px 0;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{transition:transform .3s}.fold>summary:hover h3{transform:translateX(6px)}
+.fold>summary>span{color:var(--mut);line-height:1.45}
+.fold>summary>i{position:relative;width:40px;height:40px;border-radius:50%;background:var(--soft);transition:background .25s,color .25s}
+.fold>summary>i::before,.fold>summary>i::after{content:"";position:absolute;inset:19px 12px;background:currentColor;transition:transform .3s}.fold>summary>i::after{transform:rotate(90deg)}
+.fold[open]>summary>i{background:var(--ink);color:var(--bg)}.fold[open]>summary>i::after{transform:none}
+.fold>.in{padding:6px 0 40px;margin-left:calc((100% - 96px)*4/11 + 28px)}
+@media(max-width:820px){.fold>summary{grid-template-columns:minmax(0,1fr) 40px;gap:3px 14px;padding:16px 0}.fold>summary>span{grid-column:1;font-size:16px}.fold>summary>i{grid-column:2;grid-row:1/3}.fold>.in{margin-left:0;padding-bottom:30px}.fold h3{font-size:21px}}
+@supports selector(::details-content){@media(prefers-reduced-motion:no-preference){:root{interpolate-size:allow-keywords}details::details-content{block-size:0;overflow-y:clip;transition:block-size .4s cubic-bezier(.3,.7,.2,1),content-visibility .4s allow-discrete}details[open]::details-content{block-size:auto}}}
+.list{padding:0;list-style:none}.list li{padding:11px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0;padding-top:0}
+.list b{display:block;font-weight:600}.list span{display:block;color:var(--mut);font-size:16px;line-height:1.5}
+.sub{margin:26px 0 12px;font-size:17px;font-weight:600;letter-spacing:0}.sub:first-child{margin-top:0}
+.prize{color:var(--hot)!important;font-weight:600}
+
+/* inner page heading */
+.field{color:var(--navy);overflow:clip}.field.voice{background:var(--voice)}.field.swallow{background:var(--swallow)}.field.both{background:var(--navy);color:#fff}
+.field .btn{color:inherit;border-color:currentColor}.field .btn:hover{background:rgba(255,255,255,.18)}
+.field.both .btn.p{background:#fff;border-color:#fff;color:var(--navy)}.field.swallow .btn.p,.field.voice .btn.p{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* side-view figure (overlap.js) */
+.fig{position:relative;width:100%;aspect-ratio:1210/1400}.fig svg{display:block;width:100%;height:100%;overflow:visible}
+.fig button{position:absolute;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 17px 0 13px;border:0;border-radius:99px;background:#fff;color:var(--navy);font:600 16px "Hanken Grotesk",sans-serif;cursor:pointer;transform:translate(-50%,-50%)}
+.fig button::before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}.fig button:hover{background:var(--navy);color:#fff}
+.fig button:disabled{color:#6f819c;cursor:default}.fig button:disabled:hover{background:#fff}
+
+/* foot */
+footer{background:var(--navy);color:#cfdef0;font-size:15px;padding-block:34px 40px}footer a{color:#fff}footer b{color:#fff;font-weight:600}
+footer .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}footer .links a{display:inline-flex;align-items:center;min-height:44px}
+#acct-b.btn-in{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
