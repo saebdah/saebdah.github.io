@@ -76,3 +76,4 @@ footer{background:var(--navy);color:#cfdef0;font-size:15px;padding-block:34px 40
 footer .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}footer .links a{display:inline-flex;align-items:center;min-height:44px}
 #acct-b.btn-in{background:var(--ink);color:var(--bg)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.olink{margin:26px 0 0;font-size:15px}.olink a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut)}
