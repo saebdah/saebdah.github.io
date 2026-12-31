@@ -26,9 +26,8 @@
 
  const css=document.createElement('style');
  css.textContent=`
-#acct-b{flex:none;position:sticky;right:-12px;margin-left:6px;min-height:40px;padding:0 16px;border:0;border-radius:99px;background:#0b2a55;color:#fff;font:600 14px var(--font,Inter),system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 0 0 5px var(--bg,#fff),10px 0 0 5px var(--bg,#fff)}
-#acct-b:hover{background:#123a6e}
-@media(prefers-color-scheme:dark){#acct-b{background:#8fb8f0;color:#0b1a2e}#acct-b:hover{background:#a9c9f5}}
+#acct-b{flex:none;position:sticky;right:-12px;margin-left:6px;min-height:40px;padding:0 16px;border:0;border-radius:99px;background:light-dark(#0b2a55,#8fb8f0);color:light-dark(#fff,#0b1a2e);font:600 14px var(--font,Inter),system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 0 0 5px var(--bg,#fff),10px 0 0 5px var(--bg,#fff)}
+#acct-b:hover{background:light-dark(#123a6e,#a9c9f5)}
 [data-account]{margin-left:auto}[data-account] #acct-b{position:static;margin:0;box-shadow:none;background:#fff;color:#0b2a55}
 @media(max-width:480px){#acct-b{padding:0 13px}}
 #acct{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:26px;border:1px solid var(--line,#e3e8ee);border-radius:20px;background:var(--bg,#fff);color:var(--ink,#14202e);font:16px/1.5 var(--font,Inter),system-ui,sans-serif;box-shadow:0 30px 80px rgba(5,18,40,.35)}

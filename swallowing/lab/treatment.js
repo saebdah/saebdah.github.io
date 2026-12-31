@@ -115,11 +115,12 @@ function rows(S){const D=.01,ch=[['Tongue base to throat wall',p=>p.tb>.5],['Nos
 function strip(box,m){const c=el('canvas','strip');c.setAttribute('role','img');box.append(c);let A=null,N=null,S=null;
  const px=()=>{const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth;if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(172*r)}return[r,w]};
  const draw=t=>{if(!S)return;const[r,w]=px(),g=c.getContext('2d'),cs=getComputedStyle(root),ink=cs.getPropertyValue('--sw-ink')||'#14202e',L=w<460?118:178,X=v=>L+(w-L-8)*v/S.T;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,172);g.font=(w<460?'500 11px ':'500 13px ')+'"Hanken Grotesk",system-ui,sans-serif';g.textBaseline='middle';
-  const dk=matchMedia('(prefers-color-scheme:dark)').matches,I=dk?'#e8edf3':'#14202e',B=dk?'#8fb8f0':'#0b3a75',G=dk?'#3a4756':'#cfd8e3';
+  const dk=isDark(),I=dk?'#e8edf3':'#14202e',B=dk?'#8fb8f0':'#0b3a75',G=dk?'#3a4756':'#cfd8e3';
   A.forEach(([n,s],i)=>{const y=16+i*28;g.fillStyle=I;let q=n;if(w<460)q=['Tongue base','Soft palate','Larynx up','Airway closed','Food tube open'][i];g.fillText(q,0,y);g.fillStyle=G;g.fillRect(L,y+9,w-L-8,1);if(N&&N[i])for(const[a,b]of N[i][1]){g.strokeStyle=dk?'#a9b4c2':'#566170';g.setLineDash([4,3]);g.lineWidth=1.2;g.strokeRect(X(Math.min(a,S.T)),y-9,Math.max(1,X(Math.min(b,S.T))-X(Math.min(a,S.T))),17);g.setLineDash([])}for(const[a,b]of s){g.fillStyle=B;g.beginPath();g.roundRect(X(a),y-6,Math.max(3,X(b)-X(a)),11,5);g.fill()}});
   g.fillStyle=I;for(let s=0;s<=S.T;s++){g.textAlign='center';g.fillText(s+(s===Math.floor(S.T)?' s':''),X(s),158)}g.textAlign='start';g.fillStyle='#c8102e';g.fillRect(X(t)-1,2,2,146)};
  const seek=e=>{const b=c.getBoundingClientRect(),w=b.width,L=w<460?118:178;m.seek((e.clientX-b.left-L)/(w-L-8)*S.T);};c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);seek(e)};c.onpointermove=e=>{if(e.buttons)seek(e)};
- return{set(s,n){S=s;A=rows(s);N=n?rows(n):null;c.setAttribute('aria-label',A.map(([n,g])=>n+': '+(g.length?g.map(x=>x[0].toFixed(1)+' to '+x[1].toFixed(1)+' s').join(', '):'none')).join('. '))},draw}}
+ let at=0;const d0=draw;addEventListener('themechange',()=>{if(c.isConnected)d0(at)});
+ return{set(s,n){S=s;A=rows(s);N=n?rows(n):null;c.setAttribute('aria-label',A.map(([n,g])=>n+': '+(g.length?g.map(x=>x[0].toFixed(1)+' to '+x[1].toFixed(1)+' s').join(', '):'none')).join('. '))},draw(t){at=t;d0(t)}}}
 function side(box,x){
  const modes=[];if(x.prob)modes.push(['The problem',x.prob]);if(x.norm)modes.push(['Without it',x.norm]);modes.push([x.prob||x.norm?'With the strategy':'The exercise',x.tech]);if(x.prob)modes.unshift(['Normal swallow',['A normal swallow of a small sip of liquid.',{}]]);
  const seg=el('div','seg');seg.setAttribute('role','group');seg.setAttribute('aria-label','What to show');box.append(seg);
