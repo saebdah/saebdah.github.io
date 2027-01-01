@@ -78,8 +78,8 @@ label{display:block;margin-bottom:5px;font-size:15px;font-weight:600}
 <div class="cheer"><div class="wrap"><p>Go SPOT! Connect the dots!</p></div></div>
 <section class="band"><div class="wrap">
  <div class="sechead"><h2>The team this semester</h2><button type="button" class="open-all">Open all</button></div>
-<details class="fold wide" id="meeting"><summary><h3>First meeting</h3><span>4 to 6 January 2027. Send the times you are free by the end of 31 December 2026</span><i aria-hidden="true"></i></summary><div class="in"><p class="mut" style="max-width:760px">Tap every time you are free on 4, 5 and 6 January 2027 (Monday to Wednesday), between 9 am and 3 pm (Amman time). Each box is half an hour: “9:30 am” means 9:30 to 10:00. You can come back and change your answer at any time: send it again with the same student number.</p>
- <p style="max-width:760px"><b>If you want to attend, send your times by the end of Thursday, 31 December 2026.</b> The form closes at midnight (Amman time).</p>
+<details class="fold wide" id="meeting"><summary><h3>First meeting</h3><span>4 to 6 January 2027. Send the times you are free by the end of Saturday, 2 January 2027</span><i aria-hidden="true"></i></summary><div class="in"><p class="mut" style="max-width:760px">Tap every time you are free on 4, 5 and 6 January 2027 (Monday to Wednesday), between 9 am and 3 pm (Amman time). Each box is half an hour: “9:30 am” means 9:30 to 10:00. You can come back and change your answer at any time: send it again with the same student number.</p>
+ <p style="max-width:760px"><b>If you want to attend, send your times by the end of Saturday, 2 January 2027.</b> The form closes at midnight (Amman time).</p>
  <p><span class="pill" id="pcount">Loading…</span></p>
  <div class="poll">
   <form class="pform" id="pform">
@@ -146,7 +146,7 @@ $('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-k]');con
  if(b||d)drawGrid()});
 for(const i of['pno','jno'])$(i).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
 const msg=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className='pmsg '+(ok?'ok':'err')};
-const ERR={bad_number:'The student number must be exactly 6 digits.',bad_name:'Please write your full name.',bad_slots:'Something went wrong with the times. Reload the page and try again.',closed:'This form is closed. The deadline was the end of Thursday, 31 December 2026. Please contact Dr. Ebdah.',already:'We already have your details. Thank you!'};
+const ERR={bad_number:'The student number must be exactly 6 digits.',bad_name:'Please write your full name.',bad_slots:'Something went wrong with the times. Reload the page and try again.',closed:'This form is closed. The deadline was the end of Saturday, 2 January 2027. Please contact Dr. Ebdah.',already:'We already have your details. Thank you!'};
 async function loadCount(){try{const p=await rpc('spot_get_poll',{p_id:POLL});$('pcount').textContent=p.open?`${p.responses} response${p.responses===1?'':'s'} so far`:'Poll closed';if(!p.open)$('psend').disabled=true}catch(e){$('pcount').textContent='Responses will appear when you are online.'}}
 $('pform').addEventListener('submit',async e=>{e.preventDefault();
  const no=$('pno').value.trim(),name=$('pname').value.trim();
